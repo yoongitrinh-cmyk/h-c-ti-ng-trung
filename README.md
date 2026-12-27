@@ -1,0 +1,17 @@
+# Tiếng Trung Bánh Bao
+
+Trang tự học tiếng Trung cho người Việt bắt đầu từ con số 0: 20 bài mức HSK 1, có luyện nghe, nói, đọc, viết và đề thi tuần.
+
+**Mở trang:** https://yoongitrinh-cmyk.github.io/h-c-ti-ng-trung/
+
+- Trên iPad hoặc điện thoại: mở bằng Safari hay Chrome, chọn "Thêm vào Màn hình chính", rồi luôn mở từ biểu tượng đó.
+- Tiến độ lưu trong trình duyệt của từng máy. Muốn mang sang máy khác: vào **Nhà bé thú**, bấm **Sao lưu tiến độ**, rồi ở máy kia bấm **Khôi phục tiến độ**.
+- Đề thi chỉ mô phỏng HSK 1, không phải đề thật. Điểm nói và viết chỉ để tham khảo.
+
+## Nguồn và giấy phép
+
+- Giọng đọc âm tiết và phần lớn từ đơn: [Audio-CMN](https://github.com/hugolpz/audio-cmn), CC BY-SA 4.0, đã chỉnh âm lượng và nén lại, giữ nguyên giấy phép
+- Câu và hội thoại do máy đọc: Kokoro, Apache 2.0
+- Bộ nghe chấm phát âm: Zipformer (WenetSpeech) của [k2-fsa](https://github.com/k2-fsa/sherpa-onnx), Apache 2.0; ONNX Runtime Web, MIT
+- Nét chữ: [Hanzi Writer](https://hanziwriter.org), MIT; dữ liệu Make Me a Hanzi, Arphic Public License
+- Phông chữ: [LXGW WenKai](https://github.com/lxgw/LxgwWenKai), Baloo 2, Nunito, Playpen Sans, đều OFL

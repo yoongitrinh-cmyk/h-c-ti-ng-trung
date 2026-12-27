@@ -1,0 +1,42 @@
+/* Speaking room: quiet on purpose, so the characters and the marks are the only things to look at. */
+.mic{width:84px;height:84px;border-radius:50%;background:var(--berry);color:#fff;display:grid;place-items:center;margin:0 auto;box-shadow:0 5px 0 var(--berryd);position:relative;transition:transform .1s,box-shadow .1s}
+.mic .ico{width:40px;height:40px}.mic:active{transform:translateY(5px);box-shadow:none}.mic:focus-visible{border-radius:50%}
+.mic.on{background:#fff;box-shadow:0 0 0 calc(5px + var(--lv,0)*26px) #d23f6938,inset 0 0 0 5px var(--berry);transition:box-shadow .09s linear}.mic.on i{width:28px;height:28px;border-radius:8px;background:var(--berry)}
+.mic.wait{background:var(--rose);box-shadow:none;color:var(--berryd);cursor:default;animation:micwait 1.1s ease-in-out infinite alternate}@keyframes micwait{to{opacity:.55}}
+.miclab{text-align:center;margin:12px auto 0;font-weight:700}
+.booth{min-height:176px;padding:14px 0 6px;border-top:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center}
+.sayit{max-width:760px;margin:14px auto 0}.spask{flex-direction:column;padding:20px 0 14px}.spask .asktext .huge{font-size:84px}.spask .asktext .big{font-size:56px}.spask .asktext .ln{justify-content:center}.spask .asktext .ln .kai{font-size:36px}.spask .row{margin:4px 0 0}.bigpy.lone{font-size:64px;line-height:1.3}
+.spnav .btn{min-width:132px}
+
+/* the mark */
+.spres{text-align:center}.spnum{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 14px}.spnum b{font:800 60px/1 "Baloo 2",sans-serif}.spnum span{font:700 22px/1.2 "Baloo 2",sans-serif}
+.good .spnum{color:#1f6f43}.ok .spnum{color:#8a5200}.bad .spnum{color:var(--berryd)}
+.wtrack.spbar{padding:12px 6px 46px;max-width:520px}.spbar .wbar{height:16px;border-radius:8px}.spbar .wbar i{border-radius:8px;transition:width .5s;background:var(--berry);box-shadow:none}.good .spbar .wbar i{background:#58b27e}.ok .spbar .wbar i{background:#e9a93b}
+.spchars{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.sc1{display:inline-flex;flex-direction:column;align-items:center;min-width:66px;padding:7px 10px 8px;border-radius:16px;line-height:1.2;border:2px solid #0000}.sc1 .kai{font-size:34px}.sc1 .py i{color:inherit}.sc1 small{font:700 14px/1.2 "Baloo 2",sans-serif;color:inherit}
+.sc1.good{background:#d9f2e3;color:#1c5e39}.sc1.ok{background:#ffefc4;color:#7a4a00}.sc1.bad{background:#ffdcdf;color:#98233f}.sc1[aria-pressed=true]{border-color:currentColor}
+.spdet{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:12px auto 0;font-weight:700}.spdet b{margin-left:7px}.spdet .good{color:#1c5e39}.spdet .ok{color:#7a4a00}.spdet .bad{color:#98233f}
+.spnotes{text-align:left;max-width:560px;margin:14px auto 0;padding:12px 18px 12px 36px;background:var(--bg);border-radius:18px}.spnotes li+li{margin-top:8px}.spnotes .kai{font-size:22px}.spnotes .py i{color:inherit}
+.spagain{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;margin-top:18px}.spagain .mic{width:60px;height:60px;margin:0}.spagain .mic .ico{width:30px;height:30px}.spagain .miclab{margin:0 8px 0 -4px}
+.spcurve{margin:14px auto 0;max-width:300px}.spcurve svg{width:100%;background:var(--bg);border-radius:16px;display:block}.spcurve path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.spcurve path.c0{stroke:#d9b3c0;stroke-width:12}.spcurve path.c1{stroke:var(--berry)}.spcurve figcaption{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;margin-top:6px}.spcurve figcaption i{width:18px;height:6px;border-radius:3px;background:#d9b3c0}.spcurve figcaption i.c1{background:var(--berry);margin-left:12px}
+.booth>.fb{margin:0 0 16px}.spoff{background:var(--peach);border-radius:20px;padding:14px 20px}.spoff h3{margin:0 0 6px}.spoff ul{margin:0;padding-left:20px}.spoff li{margin-bottom:6px}.spoff label:focus-within{outline:3px solid #6f4bb8;outline-offset:2px}
+
+/* choosing what to practise */
+.spless{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x proximity}.spless .chip{flex:none;scroll-snap-align:center}
+.spsets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;max-width:760px}.spset{display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-align:left;background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 4px 0 var(--line)}.spset:hover{background:#ffe8ee}.spset:active{transform:translateY(4px);box-shadow:none}.spset>.ico{width:48px;height:48px;padding:11px;border-radius:50%;background:var(--rose);color:var(--berryd)}.spset>span:not(.spbest){flex:1 1 130px}.spset b{display:block;font-size:20px;line-height:1.25}.spset small{display:block}.spbest{text-align:right}
+.sprule{max-width:760px;margin-top:18px}
+.splow{display:grid;gap:8px;max-width:420px;margin:0 auto 16px;text-align:left}.splow>div{display:flex;align-items:center;gap:12px}.splow>div>span{flex:1}.splow .kai{font-size:26px}.splow .py{white-space:normal}.splow b.good{color:#1c5e39}.splow b.ok{color:#7a4a00}.splow b.bad{color:#98233f}
+
+@media(max-width:699px){.spask .asktext .huge{font-size:70px}.spask .asktext .big{font-size:44px}.spask .asktext .ln .kai{font-size:29px}.spnum b{font-size:50px}.sc1{min-width:56px;padding:6px 7px}.sc1 .kai{font-size:29px}.spagain .miclab{margin-right:100%}.booth{min-height:160px}.spnav .btn{min-width:112px}.spset>span:not(.spbest){flex-basis:120px}}
+@media(max-width:699px){.spagain{display:grid;grid-template-columns:1fr 1fr}.spagain .mic{grid-column:1/-1;justify-self:center}.spagain .miclab{grid-column:1/-1;margin:-4px 0 2px}.spagain .btn{padding-inline:10px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.mic.wait{animation:none}.spbar .wbar i{transition:none}}
+.spnav .btn[disabled]{visibility:visible}.pg-luyen-noi.inrun>.hero,.inrun .spless{display:none}
+
+/* weekly test: speaking and writing questions */
+.pm{background:var(--rose)}.pv{background:var(--lilac)}.seg+.seg{margin-top:10px}.est{font-size:16px}.sc span{width:92px!important;white-space:nowrap}.sc b{width:92px!important}
+.exam .booth{border-top:0;padding-top:0}.exam .ask+.booth{min-height:190px}
+.says{display:grid;gap:10px;margin-bottom:20px}.says>div{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:18px;padding:10px 14px}.says em{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--soft);display:grid;place-items:center;font:700 15px/1 "Baloo 2",sans-serif;flex:none}.says .flat{justify-content:flex-start}.says .kai{font-size:27px}.says .py i,.bank .py i,.built .py i{color:inherit}
+.expad{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 24px}.expad .padside{flex:0 1 250px}.miss{display:flex;align-items:center;gap:6px}.miss .hole{width:62px;height:58px;font-style:normal}
+.exam .bank .chip,.exam .built .chip{padding:6px 14px 8px;min-width:58px}.exam .built{justify-content:center;align-items:center;min-height:92px}.exam .built p{margin:0;color:var(--soft)}.exam .bank{justify-content:center;margin-top:16px}
+.exmap h3{font-size:16px;margin:4px 0 2px}.exmap .off{opacity:.4}.rv .spchars{justify-content:flex-start;margin:8px 0}.rv .sc1{min-width:54px;padding:5px 8px}.rv .sc1 .kai{font-size:26px}.rv .spnotes{margin:8px 0}
+@media(max-width:699px){.exam .expad .pad{width:min(270px,100%)}.expad .padside{flex-basis:100%;text-align:center}.says .kai{font-size:24px}.sc span{width:80px!important}.sc b{width:80px!important}}
+.ticket .tk1n{margin-bottom:10px}

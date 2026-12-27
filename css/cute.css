@@ -1,0 +1,71 @@
+/* Small friends and small stickers, few enough that the lesson stays the loudest thing on the page: wallpaper and parade on play pages only. The --m-* pictures come from js/deco.js. */
+.buddy{aspect-ratio:4/5;height:auto;display:block}.center>:is(.buddy,.face),.emptybox .buddy{margin-inline:auto}
+.wchips span{display:inline-flex;align-items:center;gap:7px}.wchips .face{width:28px;height:28px;margin:-2px 0 -2px -6px}.wchips span:has(.face){background:var(--lilac)}
+.band .buddy{margin-bottom:8px!important}
+main{position:relative;padding-bottom:40px}.pg-hom-nay,.pg-be-thu{background:var(--wall)}main:has(>.parade){padding-bottom:124px}
+.mo{width:26px;height:26px;display:block;flex:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes waddle{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-2px)}}
+@keyframes twink{50%{transform:scale(.7) rotate(18deg);opacity:.55}}
+.floaty{animation:floaty 3.6s ease-in-out var(--w,0s) infinite;transform-box:fill-box;transform-origin:center}
+.twink{animation:twink 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.spinny{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+
+/* icing drips under the top bar and above the phone menu */
+#top::after{content:"";position:absolute;left:var(--side);right:0;top:100%;height:9px;background:radial-gradient(circle at 11px 0,var(--pink) 9px,#0000 9.6px) 0 0/22px 9px repeat-x;pointer-events:none}
+
+/* page heads: the animal of the page and one friend; on study pages the animal alone */
+.calm .trio :is(.lil,.mo){display:none}.calm>.hero{min-height:120px}.calm .trio .mid{width:62px}
+.hero{position:relative;--hc:var(--mint)}.hero.butter{--hc:var(--butter)}.hero.lilac{--hc:var(--lilac)}.hero.sky{--hc:var(--sky)}.hero.peach{--hc:var(--peach)}.hero.rose{--hc:var(--rose)}
+.hero::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:radial-gradient(circle at 11px 0,var(--hc) 9px,#0000 9.6px) 0 0/22px 9px repeat-x;pointer-events:none}
+.hero+.wrap{padding-top:16px}
+.hero>.trio{position:relative;display:flex;align-items:flex-end;gap:2px;flex:none;padding:0 20px 0 26px;margin-bottom:-5px;z-index:1}
+.trio .mid{width:70px}.trio .lil{width:50px}.trio .mo{position:absolute;width:24px;height:24px;animation:floaty 3.4s ease-in-out infinite}.trio .k0{left:36px;top:-14px}
+
+/* heading stickers, a set for each page */
+main{--h1:var(--m-star);--h2:var(--m-heart);--h3:var(--m-flower)}
+.pg-hom-nay{--h1:var(--m-sun);--h2:var(--m-boba);--h3:var(--m-rainbow)}.pg-pinyin{--h1:var(--m-note);--h2:var(--m-butterfly);--h3:var(--m-daisy)}.pg-chu-han{--h1:var(--m-pencil);--h2:var(--m-book);--h3:var(--m-star)}.pg-ngu-phap{--h1:var(--m-moon);--h2:var(--m-book);--h3:var(--m-clover)}.pg-on-tap{--h1:var(--m-lolly);--h2:var(--m-balloon);--h3:var(--m-gift)}.pg-thi-tuan,.pg-exam{--h1:var(--m-crown);--h2:var(--m-ribbon);--h3:var(--m-star)}.pg-be-thu{--h1:var(--m-paw);--h2:var(--m-heart);--h3:var(--m-berry)}.pg-gioi-thieu{--h1:var(--m-sun);--h2:var(--m-sprout);--h3:var(--m-cupcake)}
+:is(.today,.rooms,.pg-on-tap .wrap,.pg-thi-tuan .wrap,.pg-be-thu .wrap)>h2::after{content:"";display:inline-block;width:25px;height:25px;margin:0 0 0 9px;vertical-align:-4px;background:var(--h1) center/contain no-repeat;transform:rotate(8deg)}
+.wrap>h2:nth-of-type(even)::after{background-image:var(--h2)}.rooms>h2::after{background-image:var(--h3)}
+
+/* a sticker on the corner of a few big cards, never on one that holds characters */
+.task,.steps a,.wk,.pet,.tone,.gram,.dbox,.revtop,.goal,.game,.rad,.wc,.ticket,.band{position:relative}
+.ticket,.band{overflow:visible}.tk2{border-radius:0 28px 28px 0}
+:is(.revtop,.game,.band)::before{content:"";position:absolute;z-index:2;right:-6px;top:-9px;width:28px;height:28px;background:var(--st,var(--m-star)) center/contain no-repeat;transform:rotate(12deg);pointer-events:none}
+.band::before{--st:var(--m-crown)}.revtop::before{--st:var(--m-gift)}
+.game:nth-child(1)::before{--st:var(--m-note)}.game:nth-child(2)::before{--st:var(--m-heart)}.game:nth-child(3)::before{--st:var(--m-kite)}.game:nth-child(4)::before{--st:var(--m-daisy)}
+.game:hover::before{animation:twink .7s ease-in-out 2}
+
+.wc{overflow:visible!important}.wmain{border-radius:20px 20px 0 0}.prose{background:#fff;border-radius:28px;padding:8px 30px 26px!important;margin:26px max(18px,3vw) 0!important;width:auto}
+
+/* big tiles on the home page: a second tiny friend peeps in when a pointer rests on one */
+.room{position:relative;overflow:hidden;padding-right:58px}.room .peep{position:absolute;right:10px;bottom:-9px;width:42px;transform:translateY(110%);transition:transform .25s}.room:is(:hover,:focus-visible) .peep{transform:translateY(-6px) rotate(-5deg)}
+.room::before{content:"";position:absolute;right:14px;top:10px;width:24px;height:24px;background:var(--st) center/contain no-repeat;opacity:.95}.room:nth-child(1){--st:var(--m-note)}.room:nth-child(2){--st:var(--m-pencil)}.room:nth-child(3){--st:var(--m-boba)}.room:nth-child(4){--st:var(--m-moon)}.room:nth-child(5){--st:var(--m-lolly)}.room:nth-child(6){--st:var(--m-rainbow)}
+
+.duo{display:flex;align-items:flex-end;justify-content:center;gap:2px}.duo .lil{width:44px!important}
+.zoo .buddy{margin-bottom:4px}.zoo.new .pet{background:var(--lilac)}.zoo.new .pet:nth-child(3n+2){background:var(--butter)}.zoo.new .pet:nth-child(3n){background:var(--sky)}.zoo.new .pet.off{background:#ffe6ec}
+.btn.big{position:relative}.btn.big::after{content:"";position:absolute;right:-9px;top:-11px;width:30px;height:30px;background:var(--m-star) center/contain no-repeat;animation:floaty 2.6s ease-in-out infinite}
+
+/* parade at the foot of the play pages */
+.parade{position:absolute;left:0;right:0;bottom:0;height:84px;padding:0 14px 9px;display:flex;align-items:flex-end;justify-content:space-around;overflow:hidden;background:radial-gradient(ellipse 46px 13px at 50% 50%,#b7e2c8 97%,#0000) 0 100%/84px 34px repeat-x,linear-gradient(#b7e2c8,#b7e2c8) 0 100%/100% 17px no-repeat}
+.parade .pal{width:44px;flex:none}.parade .buddy{transform-origin:50% 100%;animation:waddle .8s ease-in-out infinite alternate}.parade .pal:nth-of-type(even) .buddy{animation-delay:-.4s}.parade .pal:hover .buddy,.parade .bounce .buddy{animation:hop .55s 2}.parade .mo{width:22px;height:22px;margin-bottom:2px}.parade .mo.fl{align-self:flex-start;margin-top:8px;animation:floaty 3s ease-in-out infinite}
+
+/* corner of the side menu on tall screens */
+.navpic{display:none}
+@media(min-width:900px) and (min-height:760px){.navpic{display:block;position:relative;height:118px;margin:auto -12px -10px;flex:none;overflow:hidden}.navpic .hill{position:absolute;left:-20px;right:-20px;bottom:-54px;height:96px;border-radius:50%;background:#b7e2c8}.navpic .buddy{position:absolute;bottom:22px;width:46px}.navpic .buddy{left:90px;bottom:27px}.navpic .mo{position:absolute}.navpic .c1{left:14px;top:4px;width:38px;height:38px}.navpic .c4{left:6px;bottom:8px;width:18px;height:18px}}
+
+/* friends cheering under the reward card */
+.crowd{position:fixed;left:0;right:0;bottom:-4px;display:none;justify-content:space-evenly;z-index:1;pointer-events:none}.crowd .buddy{width:54px;transform:translateY(110%);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}.done .crowd .buddy{transform:none;animation:hop .7s ease-in-out infinite}.done .crowd .buddy:nth-child(even){animation-delay:.35s}.done .crowd .buddy:nth-child(3n){animation-delay:.18s}
+@media(min-height:740px){.crowd{display:flex}.wbox{padding-bottom:84px}}
+
+.scene.tall{display:none}
+@media(max-width:899px){html{scroll-padding-bottom:92px}main{padding-bottom:96px}main:has(>.parade){padding-bottom:172px}.parade{bottom:64px}#nav{overflow:visible}#nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:9px;background:radial-gradient(circle at 11px 9px,var(--pink) 9px,#0000 9.600px) 0 0/22px 9px repeat-x;pointer-events:none}}
+@media(max-width:699px){.scene.wide{display:none}.scene.tall{display:block}
+.hero>.trio{padding:0 10px 0 6px;gap:0}.trio .mid{width:50px}.trio .lil{width:36px}.trio .mo{width:19px;height:19px}.trio .k0{left:14px}.calm .trio .mid{width:46px}
+.room{padding-right:10px}.room .peep{display:none}.zoo .pet{padding-inline:4px}.zoo .pet .py{font-size:15px;letter-spacing:-.2px}.room .face{width:46px;height:46px}.room::before{left:10px;right:auto;top:8px;width:21px;height:21px}
+.parade .pal{width:38px}.parade .mo{width:19px;height:19px}.crowd .buddy{width:42px}
+:is(.revtop,.game,.band)::before{width:24px;height:24px}
+.prose{padding:4px 18px 20px!important;margin-inline:18px!important}.tk2{border-radius:0 0 28px 28px}.tk2 .duo{order:0}.duo .lil{width:36px!important}}
+@media(prefers-reduced-motion:reduce){.crowd .buddy{transform:none!important}*::after{animation:none!important}}
+@media(max-width:379px){.zoo .pet .py{font-size:13.5px}}
+@media(max-width:339px){.zoo{grid-template-columns:repeat(2,1fr)!important}}
