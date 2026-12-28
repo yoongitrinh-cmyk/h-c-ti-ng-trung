@@ -135,3 +135,4 @@ body{font-size:16px}.scenebox{height:510px}.hello{right:18px;max-width:none;top:
 .jumps{display:none}.stagenote{margin:14px 4px 0;font-size:15.5px}.stagebox,.steps .now{scroll-margin-top:calc(var(--top) + 14px)}
 .wnote.keepsoon{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.keepsoon span{flex:1 1 220px}.stats .wnote{margin-top:0}
 @media(max-width:899px){#lenDau{bottom:92px;right:12px}}@media(max-width:699px){.jumps{display:flex;margin-top:16px}}
+.gram p,.tip p,.wnote{word-break:keep-all;overflow-wrap:anywhere}

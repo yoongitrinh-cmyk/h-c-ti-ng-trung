@@ -2,7 +2,7 @@
 const Speak = (() => {
   const PASS = 60, GOOD = 80, SIZE = { s: 8, w: 8, t: 6 };
   /* words and sentences the ear cannot judge surely enough even in the sample voice: they are never marked */
-  const HARD = new Set('很 呢 坐 茶 的 哪 和 都 五 六 几 月 生日 时候 想 菜 奶茶 冷 伞 穿 去 车 了 王 李 吗 也 不 吧 没 们 哪个 哪些'.split(' ')), HARDS = new Set([142, 160]);
+  const HARD = new Set('很 呢 坐 茶 的 哪 和 都 五 六 几 月 生日 时候 想 菜 奶茶 冷 伞 穿 去 车 了 王 李 吗 也 不 吧 没 们 哪个 哪些 还 不要'.split(' ')), HARDS = new Set([142, 160]);
   const rand = (n, m, u) => n > m ? `mỗi lượt ${m} ${u} ngẫu nhiên trong ${n} ${u}` : `${n} ${u}`;
   /* single syllables with a clear sample: tone families for lesson 1, initials for lesson 2, finals for lesson 3 */
   const FAM = ['yi', 'hao', 'fan', 'mei', 'qian', 'tong', 'shang', 'xian', 'wu', 'fei'];
