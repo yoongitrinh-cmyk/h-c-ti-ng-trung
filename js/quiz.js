@@ -14,14 +14,16 @@ const Quiz = (() => {
   function run(el, qs, done, title = '') {
     cur = { el, qs: [...qs], total: qs.length, i: 0, ok: 0, done, title, redo: new Set(), combo: 0, was: 0, pal: Deco.some()[0] }; show(); el.scrollIntoView({ block: 'start' });
   }
+  const sound = (q, slow) => Sound.play(q.audio, slow, '', q.audio[0] === 't' ? .92 : 1);
   function show() {
     const { el, qs, i, title, was, combo } = cur, q = qs[i], to = i / qs.length * 100; cur.lock = false; cur.built = [];
     el.innerHTML = `<section class="quiz card"><div class="qtop"><span>${title || 'Luyện tập'}</span>${Fx.trail(cur.pal, was, to)}<b class="combo" ${combo > 1 ? '' : 'hidden'}>x${combo}</b><span>${i + 1}/${qs.length}</span>${Fx.btn()}</div>
-      <div class="ask">${q.audio ? `<button class="play" data-act="qplay" aria-label="Nghe lại">${Art.icon.sound}</button><button class="play sm" data-act="qplay" data-slow="1" aria-label="Nghe chậm">${Art.icon.slow}</button>` : ''}<div class="asktext">${q.ask}</div></div>
+      <div class="ask">${q.above || ''}${q.audio ? `<button class="play" data-act="qplay" aria-label="Nghe lại">${Art.icon.sound}</button><button class="play sm" data-act="qplay" data-slow="1" aria-label="Nghe chậm">${Art.icon.slow}</button>` : ''}<div class="asktext">${q.ask}</div></div>
       ${q.kind === 'order' ? `<div class="built" aria-label="Câu của bạn"></div><div class="bank">${(q.mix ||= shuffle(q.toks.map((t, k) => [t, k]))).map(([t, k]) => `<button class="chip kai" data-act="qtok" data-arg="${k}">${esc(t)}</button>`).join('')}</div><button class="btn" data-act="qcheck" disabled>Kiểm tra</button>`
+        : q.kind === 'ear' ? `<div class="opts">${q.options.map((o, k) => `<button class="opt ear" data-act="qear" data-arg="${k}" aria-pressed="false">${Art.icon.sound}<span>Âm ${k + 1}</span></button>`).join('')}</div><div class="row center"><button class="btn" data-act="qcheck" disabled>Chọn âm này</button></div>`
         : `<div class="opts ${q.grid || ''}">${q.options.map((o, k) => `<button class="opt" data-act="qopt" data-arg="${k}">${o.html}</button>`).join('')}</div>`}
       <div class="fb" role="status" hidden></div></section>`;
-    cur.was = to; if (q.audio) Sound.play(q.audio);
+    cur.was = to; if (q.audio) sound(q);
   }
   /* the word is read a moment after the chime */
   const hear = (f) => { const c = cur, i = cur.i; setTimeout(() => { if (cur === c && c.i === i) f(); }, 380); };
@@ -38,11 +40,13 @@ const Quiz = (() => {
     $('[data-act=qnext]', fb).focus({ preventScroll: true }); fb.scrollIntoView({ block: 'nearest' });
   }
   const act = {
-    qplay: (_, b) => cur && Sound.play(cur.qs[cur.i].audio, !!b.dataset.slow),
+    qplay: (_, b) => cur && sound(cur.qs[cur.i], !!b.dataset.slow),
+    /* the choices are sounds: tapping plays one, the button below decides */
+    qear: (k, b) => { if (!cur) return; Sound.play(cur.qs[cur.i].options[+k].say); if (cur.lock) return; cur.built = [+k]; $$('.opt', cur.el).forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); }); $('[data-act=qcheck]', cur.el).disabled = false; },
     qopt: (k, b) => {
       if (!cur || cur.lock) return; const q = cur.qs[cur.i], o = q.options[+k];
       $$('.opt', cur.el).forEach((x, j) => { if (q.options[j].ok) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); x.setAttribute('aria-disabled', 'true'); });
-      hear(() => { if (q.after) Sound.play(q.after); else if (o.say) Sound.play(q.options.find(x => x.ok).say || o.say); });
+      hear(() => { if (q.after) sound({ audio: q.after }); else if (o.say) Sound.play(q.options.find(x => x.ok).say || o.say); });
       verdict(o.ok);
     },
     qtok: (k, b) => {
@@ -52,7 +56,9 @@ const Quiz = (() => {
       $$('.bank .chip', cur.el).forEach(x => { const used = cur.built.includes(x.dataset.arg); x.classList.toggle('used', used); x.disabled = used; });
       $('[data-act=qcheck]', cur.el).disabled = cur.built.length !== q.toks.length;
     },
-    qcheck: (_, b) => { if (!cur || cur.lock) return; const q = cur.qs[cur.i]; b.hidden = true; hear(() => sayLine(q.d)); verdict(cur.built.map(k => q.toks[k]).join(' ') === q.toks.join(' ')); },
+    qcheck: (_, b) => { if (!cur || cur.lock) return; const q = cur.qs[cur.i]; b.hidden = true;
+      if (q.kind === 'ear') { const k = cur.built[0]; $$('.opt', cur.el).forEach((x, j) => { x.classList.remove('sel'); if (q.options[j].ok) x.classList.add('right'); else if (j === k) x.classList.add('wrong'); }); hear(() => Sound.play(q.options.find(o => o.ok).say)); verdict(q.options[k].ok); return; }
+      hear(() => sayLine(q.d)); verdict(cur.built.map(k => q.toks[k]).join(' ') === q.toks.join(' ')); },
     qnext: () => { if (!cur) return; cur.i++; if (cur.i < cur.qs.length) { show(); return; } Sound.stop(); const c = cur; cur = null; c.done(c.ok, c.total, c.el); },
   };
   const starRow = (n) => `<span class="stars" role="img" aria-label="${n} trên 3 sao">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">${Art.icon.star}</i>`).join('')}</span>`;

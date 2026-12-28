@@ -171,12 +171,13 @@ const Write = (() => {
     const m = main(n); if (t === 'L') return [...m.flatMap(c => [[c, 'a'], [c, 'b']]), ...m.map(c => [c, 'm'])];
     return shuffle([...m, ...charsOf(n).filter(c => !m.includes(c) && got(c, 'b') >= PASS)]).slice(0, 8).map(c => [c, 'm']);
   };
+  const later = () => { const k = R.list.filter((x, i) => x[2] && i > R.i).length; return k ? `<p class="putoff">Đang để sau ${k} chữ, sẽ quay lại ở cuối lượt.</p>` : ''; };
   const busy = (on) => document.body.classList.toggle('writing', on);
   function step() {
     const el = $('#wrbox'); if (!el || !R) return; $('#noi-dung').classList.add('inrun'); busy(true); const [c, s] = R.list[R.i], n = R.list.length, to = R.i / n * 100, f = facts(c), x = data[c], hide = s === 'm';
     el.innerHTML = `<section class="card wrrun"><div class="qtop"><button class="snd" data-act="wrquit" aria-label="Thoát lượt viết">${Art.icon.close}</button>${Fx.trail('squirrel', R.was || 0, to)}<span>${R.i + 1}/${n}</span>${Fx.btn()}</div>
       <div class="wrgo"><ol class="wrstage">${Object.entries(STAGE).map(([k, v], i) => `<li ${k === s ? 'aria-current="step"' : ''}>${free() ? `<button data-act="wrstep" data-arg="${i}">` : '<span>'}<i>${i + 1}</i>${v[0]}${free() ? '</button>' : '</span>'}</li>`).join('')}</ol><div class="wrinfo"><button class="wrmodel ${hide ? 'q' : ''}" data-act="wrshow" ${hide ? 'disabled' : ''} aria-label="Xem viết mẫu chữ ${hide ? 'này' : c}">${hide ? '<b>?</b>' : frame(glyph(x, () => INKED), 'mod')}</button><div class="wrtold">${told(c, hide)}<div class="row"><button class="btn soft" data-act="wrsay">${Art.icon.sound} Nghe</button><button class="btn soft wrsee" data-act="wrshow" ${hide ? 'hidden' : ''}>${Art.icon.eye} Xem mẫu</button></div></div></div>${f.m && s === 'a' ? `<p class="mnemo"><b>Mẹo nhớ:</b> ${esc(f.m)}</p>` : ''}
-      <div class="wrmain" id="wrpad"></div><div class="wrres" id="wrres" aria-live="polite"></div>
+      ${later()}<div class="wrmain" id="wrpad"></div><div class="wrres" id="wrres" aria-live="polite"></div>
       <div class="exnav wrnav">${'<button class="btn soft" data-act="wrlater">' + (free() ? 'Bỏ qua' : 'Để sau') + '</button>'}<button class="btn" data-act="wrnext" disabled>${R.i < n - 1 ? (free() ? 'Chặng tiếp' : 'Chữ tiếp') : 'Xem kết quả'}</button></div></div></section>`;
     R.was = to; keep(); scrollTo({ top: 0, behavior: 'instant' });
     square($('#wrpad'), c, { s, redo: () => { $('#wrres').innerHTML = ''; if (hide) veil(true); }, done: (r) => done(r) });
@@ -225,9 +226,9 @@ const Write = (() => {
   };
   const RULE = `<p class="note sprule">Máy so từng nét với mẫu: đúng nét chưa, đúng thứ tự chưa, có cân đối không. Từ <b>${PASS}%</b> là đạt và được 2 sao, từ <b>${GOOD}%</b> được 3 sao. Dùng iPad thì cứ viết bằng Apple Pencil và tựa tay lên màn hình thoải mái, trang chỉ nhận nét bút.</p>`;
   const here = () => { const nx = nextLesson(); return Math.max(5, UI.get('wrn', nx ? nx.id - 1 : 20)); };
-  const page = () => { const n = here(); return hero('mint', 'squirrel', 'Luyện viết', 'Viết bằng bút hoặc ngón tay, đạt là có sao.') + `<div class="wrap"><div class="chips spless" role="group" aria-label="Chọn bài">${C.lessons.filter(l => l.chars?.length).map(x => `<button class="chip" data-act="wrlesson" data-arg="${x.id}" aria-pressed="${x.id === n}">Bài ${x.id}</button>`).join('')}</div><div id="wrbox" data-n="${n}"><h2>Bài ${n}: ${C.lessons[n - 1].t}</h2>${body(n)}${RULE}</div></div>`; };
+  const page = () => { const n = here(); return hero('mint', 'squirrel', 'Luyện viết', 'Viết bằng bút hoặc ngón tay, đạt là có sao.') + `<div class="wrap">${lessonChips('wrlesson', n, C.lessons.filter(l => l.chars?.length).map(l => l.id))}<div id="wrbox" data-n="${n}"><h2>Bài ${n}: ${C.lessons[n - 1].t}</h2>${body(n)}${RULE}</div></div>`; };
   const panel = (l) => `<div id="wrbox" data-n="${l.id}"><p class="lead">Viết tay mỗi chữ vài lần thì nhớ lâu hơn chỉ nhìn. Đạt ${PASS}% là qua chữ tiếp.</p>${body(l.id)}${RULE}</div>`;
-  const mount = () => { P = null; const el = $('#wrbox'); if (!el) { R = null; busy(false); return; } need().catch(() => { }); const c = $('.pg-luyen-viet .spless [aria-pressed=true]'); if (c) c.parentElement.scrollLeft += c.getBoundingClientRect().left - c.parentElement.getBoundingClientRect().left - 60; if (want?.n === +el.dataset.n) { begin(want.k, want.n); want = null; open(); return; } const r = UI.get('wrrun'); if (!r || r.n !== +el.dataset.n) { busy(false); return; } R = { ...r, met: guests().length }; open(); };
+  const mount = () => { P = null; const el = $('#wrbox'); if (!el) { R = null; busy(false); return; } need().catch(() => { }); if (want?.n === +el.dataset.n) { begin(want.k, want.n); want = null; open(); return; } const r = UI.get('wrrun'); if (!r || r.n !== +el.dataset.n) { busy(false); return; } R = { ...r, met: guests().length }; open(); };
   const stop = () => { if (P) clearTimeout(P.timer); P = null; busy(false); if (R) { R = null; UI.set('wrrun', null); } };
   /* leaving a test question right after the last stroke must not lose it */
   const flush = () => { if (P?.exam && !P.over && P.strokes.length) P.finish(); };

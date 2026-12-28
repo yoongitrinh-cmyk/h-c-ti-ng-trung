@@ -17,13 +17,16 @@ const Pin = (() => {
     <h2>Bốn thanh và thanh nhẹ</h2>
     <div class="tones">${C.tones.map(t => `<button class="tone ${TC[t.n]}" data-act="syl" data-arg="${t.p}">${curve(t.c, t.n, true)}<b>${t.name}: ${t.short}</b><span class="tsyl">${pyHTML(t.p)} ${zh(t.z)} ${t.v}</span><span class="tnote">${t.note}</span></button>`).join('')}</div>
     <div class="row"><button class="btn" data-act="seq" data-arg="ma1 ma2 ma3 ma4">${Art.icon.sound} Nghe liền 4 thanh</button><button class="btn soft" data-act="seq" data-slow="1" data-arg="ma1 ma2 ma3 ma4">${Art.icon.slow} Nghe chậm</button></div>
+    <p class="note"><b>Thanh 3 trong câu</b> đổi theo chữ đứng sau. Trước thanh 1, 2, 4: chỉ hạ thấp, không nhấc lên, gọi là nửa thanh 3. Trước một thanh 3 khác: đọc thành thanh 2, nên ${w('你好')} đọc là <b>ní hǎo</b>. Xem kĩ ở <a href="#bai-4">Bài 4</a>.</p>
     <p class="note"><b>Thanh nhẹ</b> không có dấu, đọc ngắn và nhẹ, hay gặp ở chữ thứ hai: ${['妈妈', '谢谢'].map(w => `<button class="chip" data-act="word" data-arg="${w}">${zh(w)} ${pyHTML(W(w).p)}</button>`).join(' ')}</p>`;
   const group = (rows, f) => { const g = {}; rows.forEach(r => (g[r[0]] ||= []).push(r)); return Object.entries(g).map(([k, v]) => `<h3>${k}</h3><div class="sounds">${v.map(f).join('')}</div>`).join(''); };
   const sound = (r) => `<button class="sound" data-act="syl" data-arg="${r[2]}"><b>${r[1]}</b><span class="tip">${r[5]}</span><span class="eg">${zh(r[3])} ${pyHTML(r[2])} ${r[4]}</span></button>`;
-  const initials = () => `<p class="lead">Có 21 thanh mẫu. Bấm vào từng ô để nghe trong một chữ thật.</p>${group(C.initials, sound)}`;
+  const initials = () => `<p class="lead">Có 21 thanh mẫu. Bấm vào từng ô để nghe trong một chữ thật.</p><p class="note"><b>Đừng đọc b, d, g như tiếng Việt.</b> Trong pinyin, b, d, g không rung cổ họng và không bật hơi. Còn p, t, k cũng không rung cổ họng, nhưng bật hơi thật mạnh. Khác nhau là ở luồng hơi, không phải ở giọng rung.</p>${group(C.initials, sound)}`;
   const pairs = () => `<h2>Cặp âm bật hơi và không bật hơi</h2><p class="lead">Đặt một tờ giấy mỏng trước miệng. Đọc âm bên trái giấy đứng yên, đọc âm bên phải giấy phải rung.</p>
     <div class="pairs">${C.pairs.map(p => `<div class="pair"><button data-act="syl" data-arg="${p[2]}"><b>${p[0]}</b>${pyHTML(p[2])}<small>giấy đứng yên</small></button><button class="puff" data-act="syl" data-arg="${p[3]}"><b>${p[1]}</b>${pyHTML(p[3])}<small>giấy rung</small></button></div>`).join('')}</div>`;
-  const finals = () => `<p class="lead">Có 36 vần, phần lớn gần giống vần tiếng Việt. Chữ nhỏ là cách đọc gần đúng.</p>${group(C.finals, sound)}`;
+  const finals = () => `<p class="lead">Có 36 vần, phần lớn gần giống vần tiếng Việt, cộng thêm hai âm đặc biệt cùng viết là -i. Chữ nhỏ là cách đọc gần đúng.</p>${group(C.finals, sound)}
+    <h3>Hai âm -i khác nhau, nghe thử từng cặp</h3><div class="pairs">${[['si4', 'shi4'], ['zi4', 'zhi4'], ['ci2', 'chi2']].map(p => `<div class="pair"><button data-act="syl" data-arg="${p[0]}"><b>-i</b>${pyHTML(p[0])}<small>lưỡi thẳng</small></button><button class="puff" data-act="syl" data-arg="${p[1]}"><b>-i</b>${pyHTML(p[1])}<small>lưỡi cong</small></button></div>`).join('')}</div>
+    <p class="note"><b>Hai vần hiếm:</b> ueng chỉ gặp khi đứng một mình, viết là weng. Vần ê đứng một mình chỉ có trong vài tiếng gọi như 诶 (này, ê). Hai vần này bạn biết mặt là đủ, chưa cần học.</p>`;
   const s = (k, t = pyText(k)) => `<button class="chip" data-act="syl" data-arg="${k}">${pyHTML(k)}</button>`;
   const w = (k) => `<button class="chip" data-act="word" data-arg="${k}">${zh(k)} ${pyHTML(W(k).p)}</button>`;
   const rules = () => `<div class="rules">
@@ -34,7 +37,7 @@ const Pin = (() => {
     <article class="card"><h3>Hai thanh 3 đi liền</h3><p>Chữ đầu đọc thành thanh 2, còn khi viết vẫn giữ dấu cũ. Viết nǐ hǎo, đọc ní hǎo.</p><div class="row">${w('你好')}</div></article>
     <article class="card"><h3>${zh('不')} đổi thanh</h3><p>Bình thường đọc bù. Đứng trước thanh 4 thì đọc bú.</p><div class="row">${w('不喝')}${w('不是')}</div></article>
     <article class="card"><h3>${zh('一')} đổi thanh</h3><p>Đếm số đọc yī. Trước thanh 4 đọc yí. Trước thanh 1, 2, 3 đọc yì.</p><div class="row">${w('一')}${w('一个')}${w('一天')}${w('一本')}</div></article>
-    <article class="card"><h3>i sau z, c, s, zh, ch, sh, r</h3><p>Chữ i ở đây không đọc là “i” mà gần giống “ư”.</p><div class="row">${['zi4', 'ci2', 'si4', 'zhi1', 'chi1', 'shi4', 'ri4'].map(x => s(x)).join('')}</div></article></div>`;
+    <article class="card"><h3>i sau z, c, s, zh, ch, sh, r</h3><p>Chữ i ở đây không đọc là “i” mà gần “ư”. Sau z, c, s thì lưỡi để thẳng, sau zh, ch, sh, r thì lưỡi cong lên.</p><div class="row">${['zi4', 'ci2', 'si4', 'zhi1', 'chi1', 'shi4', 'ri4'].map(x => s(x)).join('')}</div></article></div>`;
   const INI = ['b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'zh', 'ch', 'sh', 'r', 'z', 'c', 's', 'y', 'w', ''];
   const cut = (b) => { const m = b.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(.+)$/); return [m[1] || '', m[2]]; };
   const chart = () => {

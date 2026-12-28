@@ -1,0 +1,29 @@
+/* Listening and reading rooms, the page of the four skills, and the menu on phones and tablets. Quiet, so the characters stand alone. */
+.inrun .spless,:is(.pg-luyen-nghe,.pg-luyen-doc).inrun>.hero,.inrun:has(#skbody) .lnav{display:none}
+#skbox{scroll-margin-top:84px}
+.sktop{display:flex;align-items:center;gap:14px;max-width:760px;margin:14px auto 0}.sktop ol{list-style:none;margin:0;padding:0;display:flex;flex:1;gap:8px}.sktop li{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:5px 12px 5px 6px;font-weight:700;font-size:16px;line-height:1.2;color:var(--soft)}
+.sktop li i{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 15px/1 "Baloo 2",sans-serif;flex:none}.sktop li i .ico{width:18px;height:18px}.sktop [aria-current]{background:var(--rose);color:var(--ink)}.sktop [aria-current] i{background:var(--berry);color:#fff}.sktop .was i{background:#7cc79b;color:#fff}
+.skhear,.skscript,.sktextcard{max-width:760px;margin:14px auto 0}#skbody>.lead{max-width:760px;margin:16px auto 0}#skbody>.row{max-width:760px;margin-inline:auto}#skbody .quiz{margin-top:14px}
+.skhear h2{margin:2px 0 8px}.skhear>p{max-width:520px}.hps{display:flex;justify-content:center;gap:44px;margin:10px 0 4px}.hp{margin:0;font-weight:700;transition:transform .2s}.hp .face{width:76px;height:76px;display:block;margin:0 auto 4px;border-radius:50%;box-shadow:0 0 0 0 var(--berry);transition:box-shadow .2s}.hp.on{transform:translateY(-4px)}.hp.on .face{box-shadow:0 0 0 5px var(--berry)}
+.sktip{background:var(--mint);border-radius:20px;padding:12px 18px;max-width:760px;margin:16px auto;text-align:left;line-height:1.5}.sktip .kai{font-size:21px}.skhear .sktip{max-width:560px}
+[data-act=skplay].going{background:var(--rose)}.skscript .toggles,.sktextcard .toggles{margin:0}.skscript .toggles{margin-bottom:6px}
+.sktextcard header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:6px}.sktextcard h2{margin:0}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:4px 8px;border-radius:16px;margin-inline:-8px}.pl.on{background:var(--butter)}.pl .tok .kai{font-size:30px}.pl .vi{margin:0 0 6px 4px;color:var(--soft)}.pl .pw{grid-column:1/-1;margin:6px 0 -4px 4px;font-size:15px;color:var(--soft)}
+.skq .quiz .fb .tok .p,.nopy .exl .tok .p{visibility:visible;height:auto}
+.qv{font:600 22px/1.4 "Baloo 2",Nunito,sans-serif}.qv .kai,.opts.long .opt .kai{font-size:25px}.above{flex-basis:100%;margin:0}.quiz .opts.long .opt{padding-left:16px;min-height:60px}.quiz .ask .ev{display:block}.quiz .fb .exl{padding:4px 0}
+.quiz .asktext .ln.flat{justify-content:center}.opt.ear{flex-direction:row;gap:12px;font-size:19px}.opt.ear .ico{width:32px;height:32px;color:var(--berry)}.quiz .asktext .hole{margin:0 3px}
+
+/* today: the four skills */
+.fourh{margin:10px 0 8px;font-size:19px}.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}.skt{position:relative;display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 14px;color:var(--ink);text-decoration:none}.skt:hover{background:#ffe8ee}.skt .face{width:42px;height:42px;flex:none}.skt b{display:block;font-size:19px;line-height:1.2}.skt small{display:block;line-height:1.25}.skt .tick{position:absolute;right:8px;top:8px;width:26px;height:26px;background:#7cc79b;color:#fff}
+
+/* the page of the four skills */
+.hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px;margin-top:18px}.hubc{display:flex;align-items:center;gap:16px;border-radius:var(--r);padding:18px 16px 18px 20px;color:var(--ink);text-decoration:none}.hubc.sky{background:var(--sky)}.hubc.butter{background:var(--butter)}.hubc.lilac{background:var(--lilac)}.hubc.mint{background:var(--mint)}.hubc .face{width:58px;height:58px;flex:none}.hubc span{flex:1}.hubc b{display:block;font:700 25px/1.15 "Baloo 2",sans-serif}.hubc small{display:block;font-size:16px;line-height:1.4}.hubc em{display:block;font-style:normal;font-weight:700;margin-top:4px}
+
+/* menu */
+#nav .hub{display:none}#nav .hub.on{background:#fff;color:var(--berryd);font-weight:700}
+@media(min-width:900px) and (max-height:880px){#nav a{min-height:44px;padding-block:2px}#nav{gap:2px}}
+@media(max-width:899px){#nav .extra{display:none}#nav .more{display:flex}#nav .more .ico{width:28px;height:28px;margin:3px;color:var(--berry)}}
+@media(max-width:699px){#nav .mid{display:none}#nav .hub{display:flex}
+/* eight steps do not fit in one row on a phone */
+.stepper.many{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 0}.stepper.many li:nth-child(4n+1)::before{display:none}
+.sktop{gap:8px}.sktop ol{gap:5px}.sktop li{flex-direction:column;gap:3px;padding:7px 4px;font-size:13.5px;text-align:center;border-radius:14px}.sktop li i{width:24px;height:24px}.hps{gap:32px}.hp .face{width:64px;height:64px}.pl .tok .kai{font-size:27px}.skt{padding:10px;gap:8px}.skt .face{width:36px;height:36px}.skt small{font-size:14px}.qv{font-size:20px}.hubc{padding:14px 12px 14px 14px;gap:12px}}

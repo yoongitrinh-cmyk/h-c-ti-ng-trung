@@ -2,11 +2,13 @@
 const Speak = (() => {
   const PASS = 60, GOOD = 80, SIZE = { s: 8, w: 8, t: 6 };
   /* words and sentences the ear cannot judge surely enough even in the sample voice: they are never marked */
-  const HARD = new Set('很 呢 坐 茶 的 哪 和 都 五 六 几 月 生日 时候 想 菜 奶茶 冷 下雨 下雪 伞 穿 喂 去 车 了 王 李 十三 九十九 五十 吗 也 不 吧 没'.split(' ')), HARDS = new Set([14, 142, 160]);
+  const HARD = new Set('很 呢 坐 茶 的 哪 和 都 五 六 几 月 生日 时候 想 菜 奶茶 冷 伞 穿 去 车 了 王 李 吗 也 不 吧 没'.split(' ')), HARDS = new Set([142, 160]);
+  const rand = (n, m, u) => n > m ? `mỗi lượt ${m} ${u} ngẫu nhiên trong ${n} ${u}` : `${n} ${u}`;
   /* single syllables with a clear sample: tone families for lesson 1, initials for lesson 2, finals for lesson 3 */
   const FAM = ['yi', 'hao', 'fan', 'mei', 'qian', 'tong', 'shang', 'xian', 'wu', 'fei'];
   const SYL = { 2: '杯bei1 猫mao1 分fen1 读du2 他ta1 你ni3 来lai2 狗gou3 看kan4 好hao3 九jiu3 七qi1 小xiao3 这zhe4 书shu1 人ren2 在zai4 三san1 口kou3 家jia1 两liang3', 3: '他ta1 我wo3 这zhe4 你ni3 书shu1 来lai2 没mei2 好hao3 狗gou3 看kan4 人ren2 上shang4 能neng2 下xia4 写xie3 小xiao3 九jiu3 点dian3 您nin2 两liang3 请qing3 国guo2 会hui4 二er4 玩wan2 四si4' };
   const EASY = { 1: ['你好', '谢谢', '再见', '加油'], 4: ['你好', '谢谢', '老师', '再见', '不喝', '不是', '一个', '一天', '一本', '漂亮'] };
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
   const tidy = (p) => p.trim().split(/\s+/).join(' ').toLowerCase();
 
   /* ---------- things to say ---------- */
@@ -15,7 +17,7 @@ const Speak = (() => {
   const line = (s) => { const k = s.t.split(' '); return { clip: 't' + s.i, z: k.filter(t => !isPun(t)).join(''), p: tidy(k.map((t, i) => isPun(t) ? '' : s.o?.[i] || W(t).p).join(' ')), vi: s.v, s, kind: 't' }; };
   const okWord = (w) => !HARD.has(w) && C.clips['w' + w] && W(w), okLine = (s) => !HARDS.has(s.i) && /[。？！]/.test(s.t) && line(s).p.split(' ').length <= 12;
   const lines = (n) => C.sent.filter(s => s.b === n && okLine(s));
-  const sets = (n) => n === 1 ? [['1s', 'Bốn thanh', 'Một âm, bốn cách lên xuống giọng'], ['1w', 'Bốn câu đầu tiên', '你好, 谢谢, 再见, 加油']] : n === 2 ? [['2s', 'Âm đầu', 'Âm đầu trong những chữ thật']] : n === 3 ? [['3s', 'Vần', 'Vần trong những chữ thật']] : n === 4 ? [['4w', 'Ghép vần và biến điệu', 'Từ hai chữ có đổi thanh']] : [[n + 'w', 'Luyện từ', `${C.lessons[n - 1].words.filter(okWord).length} từ của bài`], [n + 't', 'Luyện câu', `${lines(n).length} câu trong hội thoại và ngữ pháp`]];
+  const sets = (n) => n === 1 ? [['1s', 'Bốn thanh', 'Một âm, bốn cách lên xuống giọng'], ['1w', 'Bốn câu đầu tiên', '你好, 谢谢, 再见, 加油']] : n === 2 ? [['2s', 'Âm đầu', `Mỗi lượt ${SIZE.s} chữ ngẫu nhiên, đủ các âm đầu`]] : n === 3 ? [['3s', 'Vần', `Mỗi lượt ${SIZE.s} chữ ngẫu nhiên, đủ các vần`]] : n === 4 ? [['4w', 'Ghép vần và biến điệu', `Mỗi lượt ${SIZE.w} từ ngẫu nhiên trong ${EASY[4].length} từ hai chữ`]] : [[n + 'w', 'Luyện từ', cap(rand(C.lessons[n - 1].words.filter(okWord).length, SIZE.w, 'từ'))], [n + 't', 'Luyện câu', cap(rand(lines(n).length, SIZE.t, 'câu'))]];
   const items = (k) => {
     const n = parseInt(k), t = k.slice(-1); let a;
     if (k === '1s') a = pick(FAM, 2).flatMap(b => [1, 2, 3, 4].map(x => syl('', b + x)));
@@ -76,7 +78,7 @@ const Speak = (() => {
     const p = [[s.k.free ? 1 : s.k.m, 'k'], [s.i ? s.i.m : 1, 'i'], [s.f.m, 'f']].sort((a, b) => a[0] - b[0])[0]; if (p[0] >= .8) return null; const sure = p[0] < .6, k = p[1];
     if (k === 'k') return [1 - p[0], `${sound(s)} cần <b>thanh ${s.t}</b> (${TONE[s.t][0]})${sure ? `, bạn đọc gần giống thanh ${s.k.like} (${TONE[s.k.like][0]})` : ', gần đúng rồi'}. ${TONE[s.t][1]}`];
     if (k === 'i') return [1 - p[0], `Âm đầu <b>${s.ini}</b> trong ${sound(s)} ${sure ? `nghe giống “${s.i.like}”` : 'chưa thật rõ'}. ${tipI(s.ini)}.`];
-    const r = rime(s), g = tipF(r); return [1 - p[0], `Vần <b>${r}</b> trong ${sound(s)} ${sure ? `nghe giống “${s.f.like}”` : 'chưa thật rõ'}.${g ? ` Cách đọc: ${g}.` : ''}`];
+    const r = rime(s), g = tipF(r === '-i' ? /^[zcs]$/.test(s.ini) ? '-i (z c s)' : '-i (zh ch sh r)' : r); return [1 - p[0], `Vần <b>${r}</b> trong ${sound(s)} ${sure ? `nghe giống “${s.f.like}”` : 'chưa thật rõ'}.${g ? ` Cách đọc: ${g}.` : ''}`];
   }
   const cls = (m) => m >= GOOD ? 'good' : m >= PASS ? 'ok' : 'bad';
   const notes = (r, n = 2) => { const all = r.syl.filter(s => !s.er); if (all.length > 2 && all.filter(s => s.m < .3).length > all.length / 2) return '<ul class="spnotes"><li>Nghe khác hẳn câu mẫu. Bạn bấm nghe mẫu, đọc theo chậm từng chữ rồi thử lại nhé.</li></ul>'; const a = r.syl.map(note).filter(Boolean).sort((x, y) => y[0] - x[0]).slice(0, n); return a.length ? `<ul class="spnotes">${a.map(x => `<li>${x[1]}</li>`).join('')}</ul>` : ''; };
@@ -87,7 +89,10 @@ const Speak = (() => {
 
   /* ---------- one recording booth, used by practice and by the weekly test ---------- */
   let B = null; // { el, it, exam, st, res, url, tries, done, why }
-  const show = (it) => it.hide ? `<p class="sphide">${Art.icon.sound} Nghe câu mẫu rồi nhắc lại y như vậy</p>` : it.s ? lineHTML(it.s) : `${it.z ? zh(it.z, it.z.length > 3 ? 'big' : 'huge') : ''}${it.z ? pyHTML(it.p) : `<span class="bigpy lone">${pyHTML(it.p)}</span>`}`;
+  /* pinyin with the same spaces as in the word list */
+  const written = (x) => x.kind === 't' ? x.s.t.split(' ').map((t, i) => isPun(t) ? '' : pyHTML(x.s.o?.[i] || W(t).p)).filter(Boolean).join(' ') : pyHTML(x.kind === 'w' ? W(x.z).p : x.p);
+  const sounds = (h) => h ? `<p class="heard">Đọc thật là ${h}</p>` : '';
+  const show = (it) => it.hide ? `<p class="sphide">${Art.icon.sound} Nghe câu mẫu rồi nhắc lại y như vậy</p>` : it.s ? lineHTML(it.s) + sounds(heardLine(it.s)) : `${it.z ? zh(it.z, it.z.length > 3 ? 'big' : 'huge') : ''}${it.kind === 'w' ? pyHTML(W(it.z).p) + sounds(heardWord(it.z)) : it.z ? pyHTML(it.p) : `<span class="bigpy lone">${pyHTML(it.p)}</span>`}`;
   function booth(el, it, o = {}) { cut(); B = { el, it, exam: !!o.exam, st: o.saved ? 'kept' : 'idle', res: o.saved || null, url: '', tries: o.tries || 0, done: o.done || (() => { }), why: '' }; paint(); }
   const OOPS = { silent: ['Máy chưa nghe thấy tiếng bạn', 'Bạn đưa máy lại gần miệng, đọc to và rõ hơn nhé.'], short: ['Câu vừa rồi ngắn quá', 'Bấm micro, đợi hiện chữ “Đang nghe” rồi hãy đọc.'], noisy: ['Chỗ bạn hơi ồn', 'Tìm góc yên tĩnh hơn, hoặc dùng tai nghe có micro nhé.'] };
   const MIC = () => `<div class="spoff"><h3>Chưa dùng được micro ở đây</h3><ul><li>Vừa bấm “Cho phép”? Đợi trang tự mở lại rồi bấm micro lần nữa.</li><li>Đang mở trong ứng dụng Claude? Ứng dụng chưa cho trang dùng micro. Bạn mở trang này bằng Chrome, Edge hoặc Safari nhé.</li><li>Lỡ bấm chặn? Bấm biểu tượng cạnh địa chỉ trang, bật lại Micro rồi tải lại trang.</li></ul><div class="row center"><button class="btn soft" data-act="spmic">Thử lại micro</button><label class="btn soft">Chọn tệp ghi âm<input class="vh" type="file" id="spfile" accept="audio/*,video/*"></label>${B.exam ? '<button class="btn" data-act="exnomic">Bỏ qua phần nói</button>' : ''}</div></div>`;
@@ -130,14 +135,15 @@ const Speak = (() => {
 
   /* ---------- a practice round ---------- */
   let R = null; // { k, list, i, best, later, title }
-  const keep = () => UI.set('sprun', R && { k: R.k, list: R.list.map(x => x.kind === 't' ? 't' + x.s.i : x.kind === 'w' ? 'w' + x.z : 's' + x.z + ':' + x.p), i: R.i, best: R.best });
+  const keep = () => UI.set('sprun', R && { k: R.k, moved: R.list.map(x => +!!x.moved), list: R.list.map(x => x.kind === 't' ? 't' + x.s.i : x.kind === 'w' ? 'w' + x.z : 's' + x.z + ':' + x.p), i: R.i, best: R.best });
   const back = (x) => x[0] === 't' ? line(C.sent[+x.slice(1)]) : x[0] === 'w' ? word(x.slice(1)) : syl(...x.slice(1).split(':'));
   const nameOf = (k) => { const n = parseInt(k); return `Bài ${n}: ${sets(n).find(s => s[0] === k)?.[1].toLowerCase() || 'luyện nói'}`; };
+  const later = () => { const k = R.list.filter((x, i) => x.moved && i > R.i).length, me = R.list[R.i].moved; return k ? `<p class="putoff">Đang để sau ${k} câu, sẽ quay lại ở cuối lượt.</p>` : me ? '<p class="putoff">Câu bạn đã để sau lúc nãy, thử lại nhé.</p>' : ''; };
   function step() {
     const el = $('#spbox'); if (!el || !R) return; $('#noi-dung').classList.add('inrun'); const it = R.list[R.i], n = R.list.length, to = R.i / n * 100, b = R.best[R.i];
     el.innerHTML = `<section class="card sayit"><div class="qtop"><button class="snd" data-act="spquit" aria-label="Thoát lượt luyện">${Art.icon.close}</button>${Fx.trail('duck', R.was || 0, to)}<span>${R.i + 1}/${n}</span>${Fx.btn()}</div>
       <div class="ask spask"><div class="asktext">${show(it)}${it.vi ? `<span class="ev">${esc(it.vi)}</span>` : ''}</div><div class="row center"><button class="btn soft" data-act="spref">${Art.icon.sound} Nghe mẫu</button><button class="btn soft" data-act="spref" data-slow="1">${Art.icon.slow} Nghe chậm</button></div></div>
-      <div class="booth" id="booth"></div><div class="exnav spnav">${n > 1 && b === null ? '<button class="btn soft" data-act="splater">Để sau</button>' : '<span></span>'}<button class="btn" data-act="spnext" ${b >= PASS ? '' : 'disabled'}>${R.i < n - 1 ? 'Câu tiếp' : 'Xem kết quả'}</button></div></section>`;
+      ${later()}<div class="booth" id="booth"></div><div class="exnav spnav">${n > 1 && b === null ? '<button class="btn soft" data-act="splater">Để sau</button>' : '<span></span>'}<button class="btn" data-act="spnext" ${b >= PASS ? '' : 'disabled'}>${R.i < n - 1 ? 'Câu tiếp' : 'Xem kết quả'}</button></div></section>`;
     R.was = to; keep();
     booth($('#booth'), it, { done: (r) => { R.best[R.i] = Math.max(R.best[R.i] ?? 0, r.pct); keep(); const nx = $('[data-act=spnext]'); if (nx) { nx.disabled = R.best[R.i] < PASS; if (r.pct >= PASS) { nx.classList.add('ready'); nx.focus({ preventScroll: true }); } } const la = $('[data-act=splater]'); if (la && R.best[R.i] >= PASS) la.style.visibility = 'hidden'; $('.spnav')?.scrollIntoView({ block: 'nearest', behavior: Fx.calm() ? 'auto' : 'smooth' }); } });
     Sound.play(it.clip, false, it.z, it.kind === 't' ? .92 : 1);
@@ -146,7 +152,7 @@ const Speak = (() => {
     const el = $('#spbox'), r = R, met = guests().length; cut(); R = null; keep(); if (!el) return; $('#noi-dung').classList.remove('inrun');
     const avg = Math.round(r.best.reduce((a, b) => a + (b ?? 0), 0) / r.best.length), pass = r.best.filter(b => b >= PASS).length, old = S.sp?.[r.k]; S.sp = { ...S.sp, [r.k]: { m: Math.max(avg, old?.m || 0), k: (old?.k || 0) + 1, t: Date.now() } }; mark('s');
     const low = r.best.map((b, i) => [b ?? 0, r.list[i]]).filter(x => x[0] < GOOD).sort((a, b) => a[0] - b[0]).slice(0, 4), again = `<button class="btn soft" data-act="spgo" data-arg="${r.k}">Luyện lượt nữa</button>`, more = $('.stepper') ? '<button class="btn" data-act="spback">Xong phần nói</button>' : '<button class="btn" data-act="spback">Chọn phần khác</button>';
-    el.innerHTML = `<section class="card center fin">${Art.buddy('duck', '', avg >= PASS ? 'joy' : '')}<h2>Phát âm đúng ${avg}%</h2><p>${nameOf(r.k)}. Đạt ${pass}/${r.list.length} câu.</p>${Quiz.starRow(Fx.stars(avg, 100))}${low.length ? `<h3>Nên đọc lại</h3><div class="splow">${low.map(([b, x]) => `<div>${btnSound(x.kind === 't' ? 'line' : x.kind === 'w' ? 'word' : 'syl', x.kind === 't' ? x.s.i : x.kind === 'w' ? x.z : x.p, 'Nghe mẫu')}<span>${zh(x.z)} ${pyHTML(x.p)}</span><b class="${cls(b)}">${b}%</b></div>`).join('')}</div>` : ''}<div class="row center">${again}${more}</div></section>`;
+    el.innerHTML = `<section class="card center fin">${Art.buddy('duck', '', avg >= PASS ? 'joy' : '')}<h2>Phát âm đúng ${avg}%</h2><p>${nameOf(r.k)}. Đạt ${pass}/${r.list.length} câu.</p>${Quiz.starRow(Fx.stars(avg, 100))}${low.length ? `<h3>Nên đọc lại</h3><div class="splow">${low.map(([b, x]) => `<div>${btnSound(x.kind === 't' ? 'line' : x.kind === 'w' ? 'word' : 'syl', x.kind === 't' ? x.s.i : x.kind === 'w' ? x.z : x.p, 'Nghe mẫu')}<span>${zh(x.z)} ${written(x)}</span><b class="${cls(b)}">${b}%</b></div>`).join('')}</div>` : ''}<div class="row center">${again}${more}</div></section>`;
     el.scrollIntoView({ block: 'nearest' });
     Fx.win({ ok: avg, total: 100, unit: 'điểm', animal: 'duck', text: `Đạt ${pass}/${r.list.length} câu`, chips: newcomers(met), buttons: `${again}<button class="btn" data-act="winclose">Xem chi tiết</button>` });
   }
@@ -166,11 +172,11 @@ const Speak = (() => {
   const RULE = `<p class="note sprule">Máy so từng âm đầu, vần và thanh với giọng chuẩn. Từ <b>${PASS}%</b> là đạt và được qua câu tiếp, từ <b>${GOOD}%</b> là tốt. Giọng của bạn được chấm ngay trên máy, không gửi đi đâu.</p>`;
   const page = () => {
     const nx = nextLesson(), n = UI.get('spn', nx ? Math.max(1, nx.id - 1) : 20), l = C.lessons[n - 1]; // the last lesson learned
-    return hero('butter', 'duck', 'Luyện nói', 'Nghe mẫu, đọc theo, xem mình đúng bao nhiêu phần trăm.') + `<div class="wrap"><div class="chips spless" role="group" aria-label="Chọn bài">${C.lessons.map(x => `<button class="chip" data-act="splesson" data-arg="${x.id}" aria-pressed="${x.id === n}">Bài ${x.id}</button>`).join('')}</div><div id="spbox" data-n="${n}"><h2>Bài ${n}: ${l.t}</h2>${cards(n)}${RULE}</div></div>`;
+    return hero('butter', 'duck', 'Luyện nói', 'Nghe mẫu, đọc theo, xem mình đúng bao nhiêu phần trăm.') + `<div class="wrap">${lessonChips('splesson', n)}<div id="spbox" data-n="${n}"><h2>Bài ${n}: ${l.t}</h2>${cards(n)}${RULE}</div></div>`;
   };
   const panel = (l) => `<div id="spbox" data-n="${l.id}"><p class="lead">Nghe mẫu rồi đọc to. Đạt ${PASS}% là qua câu tiếp.</p>${cards(l.id)}${RULE}</div>`;
   /* after the page is redrawn or reloaded (allowing the microphone reloads it), go on with the round that was open */
-  const mount = () => { const el = $('#spbox'); if (!el) { cut(); R = null; return; } const c = $('.spless [aria-pressed=true]'); if (c) c.parentElement.scrollLeft += c.getBoundingClientRect().left - c.parentElement.getBoundingClientRect().left - 60; const r = UI.get('sprun'); if (!r || parseInt(r.k) !== +el.dataset.n) return; try { R = { k: r.k, list: r.list.map(back), i: r.i, best: r.best }; warm(); step(); } catch { R = null; } };
+  const mount = () => { const el = $('#spbox'); if (!el) { cut(); R = null; return; } const r = UI.get('sprun'); if (!r || parseInt(r.k) !== +el.dataset.n) return; try { R = { k: r.k, list: r.list.map(back), i: r.i, best: r.best }; r.moved?.forEach((m, i) => { if (m) R.list[i].moved = true; }); warm(); step(); } catch { R = null; } };
   const stop = () => { cut(); if (R) { R = null; UI.set('sprun', null); } };
   document.addEventListener('change', e => { if (e.target.id === 'spfile') file(e.target.files[0]); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) rec?.stop?.(); });

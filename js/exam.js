@@ -1,7 +1,7 @@
 /* Weekly test: a new paper every Monday. 40 questions like HSK 1 (20 listening, 20 reading), and, for all four skills,
    20 more: 10 speaking in the manner of HSKK and 10 writing. Each of the 20 lessons gives one question to each third. */
 const Exam = (() => {
-  const EV = 2, DRAFT = KEY + 'thi'; // raise EV whenever the papers change, so half-done ones are dropped
+  const EV = 3, DRAFT = KEY + 'thi'; // raise EV whenever the papers change, so half-done ones are dropped
   /* ---------- picture and answer tables ---------- */
   const PW = { 老师: 'laoshi', 水: 'shui', 茶: 'cha', 朋友: 'pengyou', 高兴: 'gaoxing', 学生: 'xuesheng', 医生: 'yisheng', 二: 'n2', 三: 'n3', 四: 'n4', 五: 'n5', 六: 'n6', 七: 'n7', 八: 'n8', 九: 'n9', 十: 'n10', 家: 'jia', 猫: 'mao', 狗: 'gou', 爱: 'ai', 生日: 'cake3', 晚上: 'wanshang', 睡觉: 'shuijiao', 米饭: 'mifan', 面条: 'miantiao', 水果: 'shuiguo', 苹果: 'pingguo', 奶茶: 'naicha', 杯子: 'beizi', 钱: 'qian', 商店: 'shangdian', 衣服: 'yifu', 桌子: 'zhuozi', 椅子: 'yizi', 学校: 'xuexiao', 医院: 'yiyuan', 书: 'shu', 冷: 'leng', 热: 're', 下雨: 'xiayu', 下雪: 'xiaxue', 伞: 'san', 手机: 'shouji', 电视: 'dianshi', 电脑: 'diannao', 打电话: 'dianhua', 音乐: 'yinyue', 飞机: 'feiji', 出租车: 'chuzuche', 地铁: 'ditie', 礼物: 'liwu' };
   /* pictures of one kind make harder wrong answers; those listed in TWIN could both be right, so they never meet */
@@ -13,7 +13,7 @@ const Exam = (() => {
     ['我想吃面条。', 'miantiao'], ['我想喝一杯奶茶。', 'naicha', 'shui pingguo'], ['喜欢，我喜欢吃苹果。', 'pingguo', 'miantiao mifan'], ['我喜欢猫。', 'mao', 'gou shuiguo'], ['他喜欢喝茶。', 'cha', 'shui naicha'], ['你喜欢吃水果吗？', 'shuiguo', 'mifan miantiao'],
     ['这件衣服很大。', 'yifu'], ['那个商店很小。', 'shangdian'], ['苹果多少钱？', 'pingguo', 'mifan yifu'], ['这个杯子很漂亮！', 'beizi', 'yifu shu'], ['我想买一些水果。', 'shuiguo', 'yifu beizi'],
     ['猫在桌子上。', 'cat-on-zhuozi', 'cat-under-zhuozi dog-on-zhuozi'], ['狗在椅子下面。', 'dog-under-yizi', 'dog-on-yizi cat-under-yizi'], ['狗在桌子下。', 'dog-under-zhuozi', 'dog-on-zhuozi dog-under-yizi'], ['她在医院工作。', 'yiyuan', 'xuexiao shangdian'], ['老师在学校。', 'xuexiao', 'yiyuan jia'], ['杯子里有水。', 'shui', 'zhuozi yizi'],
-    ['这本书怎么读？', 'shu', 'dianshi yinyue'], ['读“书”。', 'shu', 'shouji yifu'], ['明天会下雨。', 'xiayu', 'xiaxue re'], ['北京今天下雪。', 'xiaxue', 'xiayu re'], ['明天会很热。', 're', 'leng xiayu'], ['你有伞吗？', 'san', 'yifu shouji'],
+    ['我喜欢学习汉语。', 'shu', 'mifan feiji'], ['这本书怎么样？', 'shu', 'dianshi yinyue'], ['读“书”。', 'shu', 'shouji yifu'], ['明天会下雨。', 'xiayu', 'xiaxue re'], ['北京今天下雪。', 'xiaxue', 'xiayu re'], ['明天会很热。', 're', 'leng xiayu'], ['你有伞吗？', 'san', 'yifu shouji'],
     ['我在看电视呢。', 'dianshi', 'diannao shu'], ['她在打电话。', 'dianhua', 'dianshi yinyue'], ['它在睡觉呢。', 'shuijiao', 'mifan yinyue'], ['我在听音乐。', 'yinyue', 'dianshi shu'], ['我有电脑。', 'diannao', 'dianshi shouji'], ['没有，他在玩手机。', 'shouji', 'dianshi shu'],
     ['我坐飞机去。', 'feiji', 'ditie chuzuche'], ['我坐地铁来。你呢？', 'ditie', 'feiji chuzuche'], ['我们坐出租车去吧。', 'chuzuche', 'feiji ditie'], ['我吃了两个苹果。', 'pingguo', 'naicha miantiao'], ['他回家了。', 'jia', 'yiyuan xuexiao'], ['我和朋友去商店了。', 'shangdian', 'yiyuan jia'], ['你看见我的小猫了吗？', 'mao', 'gou liwu']];
   /* question, answer, topic: wrong answers always come from another topic */
@@ -73,7 +73,7 @@ const Exam = (() => {
     n5: (n) => { const l = C.sent.filter(s => s.b === n && /[。？！]/.test(s.t)), s = one(l), o = [s]; for (const x of [...shuffle(l), ...shuffle(C.sent.filter(y => y.b < n))]) { if (o.every(y => alike(x.v, y.v) <= .5)) o.push(x); if (o.length === 3) break; } return { ask: '', audio: 't' + s.i, grid: 'long', options: shuffle(o).map(x => ({ html: `<span>${esc(x.v)}</span>`, ok: x === s })), explain: `${text(s)}<span class="ev">${esc(s.v)}</span>`, id: 's' + flat(s) }; },
     d1: (n) => {
       if (n === 1) { const b = one(['ma', 'ba', 'shu', 'yi', 'tang', 'fei', 'qing', 'guo', 'hao', 'tian', 'hua', 'mai']), t = 1 + Math.floor(Math.random() * 4), T = C.tones.find(x => x.n === t); return { ask: `<span>Âm nào mang <b>${T.name.toLowerCase()}</b> (${T.short})?</span>`, grid: 'four', options: shuffle([1, 2, 3, 4]).map(k => ({ html: sylPy(b + k), ok: k === t })), explain: `${T.name}: ${pyHTML(b + t)}`, id: 'tn' + b + t, say: 's' + b + t }; }
-      if (n === 2) return readSyl(one(C.initials), 'i'); if (n === 3) return readSyl(one(C.finals), 'f');
+      if (n === 2) return readSyl(one(C.initials), 'i'); if (n === 3) return readSyl(one(C.finals.filter(x => x[1] !== 'ueng')), 'f');
       const [ask, ...o] = one(SPELL); return { ask: '<span>' + ask.replace(/[\u4e00-\u9fff]+/g, m => zh(m, 'mid')) + '</span>', options: shuffle(o).map(x => ({ html: `<span class="bigpy py">${x}</span>`, ok: x === o[0] })), explain: `Đáp án: <span class="py">${o[0]}</span>`, id: 'sp' + ask };
     },
     d2: (n) => { const w = one(Object.keys(PW).filter(x => W(x).b === n)); return { ...tf(w), ask: word(w, 'big') }; },
@@ -231,7 +231,9 @@ const Exam = (() => {
     };
     const item = (i) => { const q = Q[i], say = q.audio || q.say || (q.line !== undefined ? 't' + q.line : ''); return `<article class="card rv ${right(i) ? 'good' : 'bad'}"><header><b>Câu ${i + 1}</b><span>${PART[q.part][0]}: ${PART[q.part][1].toLowerCase()}</span><a href="#bai-${q.b}">Bài ${q.b}</a></header><div class="rvb">${say ? `<button class="snd" data-act="exsay" data-arg="${say}" aria-label="Nghe">${Art.icon.sound}</button>` : ''}${q.pic ? `<div class="askpic">${q.pic}</div>` : ''}<div>${q.ask && !q.audio && !q.speak ? `<div class="rvq">${q.ask}</div>` : ''}${told(q, i)}<div class="rvx">${q.explain}</div></div>${q.grid === 'pics' ? `<div class="askpic">${q.options.find(o => o.ok).html}</div>` : ''}</div></article>`; };
     const [h] = part('Nghe'), [r] = part('Đọc'), est = [full ? `Nghe và đọc: khoảng ${(h + r) * 5}/200 điểm theo thang HSK 1, cần 120 để đậu.` : '', vo !== null ? `Nói: phát âm trung bình ${vo}/100. Kỳ thi nói HSKK đậu từ 60.` : ''].filter(Boolean);
+    const weak = Skill.ALL.filter(x => { const [c, m] = part(x.t); return m && c < m * .8; });
     const box = $('#noi-dung'); box.className = 'pg-exam calm'; box.innerHTML = `<div class="wrap exres"><section class="card center fin">${Fx.star3(Fx.stars(ok, n))}<h1>${D.title}: đúng ${ok}/${n} câu</h1><p class="lead">${Fx.pct(ok, n)}% trong ${time(D.s)}.</p><div class="scs">${SEC.map(row).join('')}</div>${est.length ? `<p class="est">${est.join('<br>')}</p>` : ''}<div class="row center"><button class="btn soft" data-act="exback">Về trang Thi tuần</button><button class="btn" data-act="exnew" data-arg="${D.k}">Thi lại</button></div></section>
+      ${weak.length ? `<h2>Kĩ năng nên luyện thêm</h2><div class="chips">${weak.map(x => `<a class="chip" href="#${x.id}">${Art.face(x.a)}Luyện ${x.t.toLowerCase()}</a>`).join('')}</div>` : ''}
       ${les.length ? `<h2>Bài nên ôn lại</h2><div class="chips">${les.map(b => `<a class="chip" href="#bai-${b}">${Art.face(C.lessons[b - 1].a)}Bài ${b}: ${C.lessons[b - 1].t}</a>`).join('')}</div>` : ''}
       <div class="rvh"><h2>Xem lại bài làm</h2><div class="tabs"><button data-act="exall" data-arg="0" aria-selected="${!all}">Câu sai (${bad.length})</button><button data-act="exall" data-arg="1" aria-selected="${all}">Tất cả (${n})</button></div></div>
       <div class="rvs">${(all ? cnt : bad).map(item).join('') || `<div class="emptybox">${Art.buddy('penguin')}<p>Không sai câu nào, quá đỉnh!</p></div>`}</div></div>`;
@@ -259,5 +261,5 @@ const Exam = (() => {
     exall: (v) => { UI.set('exall', v === '1'); const y = scrollY; result(); scrollTo(0, y); }, exsay: (k) => Sound.play(k, false, '', k[0] === 't' ? .92 : 1),
   };
   const band = () => { const w = weekNow(), s = starsIn(w), d = load(), going = d && !d.done && d.a.some(v => v !== null); return `<section class="band">${Art.buddy('penguin')}<div><h2>Đề thi tuần ${w}</h2><p>${going ? `Bạn đang làm dở ${d.title[0].toLowerCase() + d.title.slice(1)}, câu ${d.i + 1}/${d.a.length}.` : s === 3 ? 'Đủ 3 sao rồi! Thứ Hai tới có đề mới.' : s ? 'Thi lại để lấy đủ 3 sao nào.' : '60 câu đủ nghe, nói, đọc, viết. Đúng từ 80% là được 3 sao.'}</p></div>${Fx.star3(s)}<a class="btn" href="#thi-tuan">${going ? 'Làm tiếp' : s ? 'Xem đề' : 'Xem đề thi'}</a></section>`; };
-  return { page, band, act, stop, mount, active: () => live, build, count, tally, orders, ALL, weekNow, D: () => D, Q: () => Q };
+  return { page, band, alike, act, stop, mount, active: () => live, build, count, tally, orders, ALL, weekNow, D: () => D, Q: () => Q };
 })();

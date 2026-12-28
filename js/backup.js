@@ -8,7 +8,7 @@ const Backup = (() => {
   function read(text) {
     let x; try { x = JSON.parse(text); } catch { return null; } const d = x?.data; if (x?.app !== 'banhbao' || d?.v !== 1) return null;
     const o = { ...empty(), epoch: num(d.epoch) ? d.epoch : 0, done: keep(d.done, rec('s', 't')), w: keep(d.w, v => Array.isArray(v) && v.length === 3 && num(v[0]) && day(v[1]) && num(v[2])), fav: keep(d.fav, num), days: keep(d.days, rec()), ex: keep(d.ex, rec('c', 'n', 'k', 't')) };
-    const sp = keep(d.sp, rec('m', 'k', 't')), wr = keep(d.wr, rec('t')); if (Object.keys(sp).length) o.sp = sp; if (Object.keys(wr).length) o.wr = wr; return o;
+    for (const f of ['sp', 'li', 're']) { const x = keep(d[f], rec('m', 'k', 't')); if (Object.keys(x).length) o[f] = x; } const wr = keep(d.wr, rec('t')); if (Object.keys(wr).length) o.wr = wr; return o;
   }
   const say = (animal, b, small) => peek(`${Art.face(animal)}<div><b>${b}</b><small>${small}</small></div>`, 8000);
   const sum = () => `${Object.keys(S.done).length} bài đã học, ${allStars()} ngôi sao`;

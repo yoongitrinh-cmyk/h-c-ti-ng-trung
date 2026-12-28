@@ -3,9 +3,8 @@
 
 /* pages and cards pop in */
 .enter .trio .buddy{animation:peekup .6s cubic-bezier(.2,1.500,.4,1) both}@keyframes peekup{from{transform:translateY(70%)}}
-.enter .steps li,.enter .wc,.enter .task,.enter .room,.enter .game,.enter .pet,.enter .wk,.enter .tone{animation:popin .42s cubic-bezier(.2,1.300,.4,1) both}
-:is(.steps li,.wc,.task,.room,.game,.pet,.wk,.tone):nth-child(2){animation-delay:.05s!important}:is(.steps li,.wc,.task,.room,.game,.pet,.wk,.tone):nth-child(3){animation-delay:.1s!important}:is(.steps li,.wc,.task,.room,.game,.pet,.wk,.tone):nth-child(4){animation-delay:.15s!important}:is(.steps li,.wc,.room,.game,.pet,.wk):nth-child(5){animation-delay:.2s!important}:is(.steps li,.wc,.room,.game,.pet,.wk):nth-child(n+6){animation-delay:.25s!important}
-@keyframes popin{from{opacity:0;transform:translateY(16px) scale(.94)}}
+.enter .steps li,.enter .wc,.enter .task,.enter .room,.enter .game,.enter .pet,.enter .wk,.enter .tone{animation:popin .16s ease-out}
+@keyframes popin{from{opacity:.5;transform:translateY(8px)}}
 .btn:active,.opt:active,.game:active,.chip:active{transform:scale(.96)}.btn:active{transform:translateY(4px) scale(.98)}
 .btn.big{animation:breathe 2.600s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.035)}}.btn.big:active{animation:none}
 .now .face{animation:hop 1.900s ease-in-out infinite}

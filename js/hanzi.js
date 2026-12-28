@@ -1,7 +1,7 @@
 /* Hanzi room: strokes, stroke order, radicals, and the stroke-by-stroke picture (Hanzi Writer). Writing by hand is in write.js. */
 const Hanzi = (() => {
   let data = null, wait = null;
-  const need = () => wait ||= fetch('data/strokes.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(a => data = Object.fromEntries(a.map(x => [x.c, x]))).catch(e => { wait = null; throw e; });
+  const need = () => wait ||= fetch('data/strokes.json', FRESH).then(r => { if (!r.ok) throw 0; return r.json(); }).then(a => data = Object.fromEntries(a.map(x => [x.c, x]))).catch(e => { wait = null; throw e; });
   /* still picture of a character, strokes in `hot` in the accent colour, `upto` limits how many are drawn */
   const still = (c, hot = [], upto = 99) => { const x = data?.[c]; return x ? `<svg viewBox="0 0 1024 1024" class="still" aria-hidden="true"><g transform="translate(0 900) scale(1 -1)">${x.strokes.map((d, i) => i < upto ? `<path d="${d}" fill="${hot.includes(i) ? '#d23f69' : '#dccbd3'}"/>` : '').join('')}</g></svg>` : zh(c, 'big'); };
   const pad = async (el, c) => {

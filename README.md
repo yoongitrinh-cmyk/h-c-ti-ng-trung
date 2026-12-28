@@ -11,7 +11,7 @@ Trang tự học tiếng Trung cho người Việt bắt đầu từ con số 0:
 ## Nguồn và giấy phép
 
 - Giọng đọc âm tiết và phần lớn từ đơn: [Audio-CMN](https://github.com/hugolpz/audio-cmn), CC BY-SA 4.0, đã chỉnh âm lượng và nén lại, giữ nguyên giấy phép
-- Câu và hội thoại do máy đọc: Kokoro, Apache 2.0
+- Câu, hội thoại, đoạn nghe, đoạn đọc và 15 từ còn lại do máy đọc: Kokoro, Apache 2.0
 - Bộ nghe chấm phát âm: Zipformer (WenetSpeech) của [k2-fsa](https://github.com/k2-fsa/sherpa-onnx), Apache 2.0; ONNX Runtime Web, MIT
 - Nét chữ: [Hanzi Writer](https://hanziwriter.org), MIT; dữ liệu Make Me a Hanzi, Arphic Public License
 - Phông chữ: [LXGW WenKai](https://github.com/lxgw/LxgwWenKai), Baloo 2, Nunito, Playpen Sans, đều OFL

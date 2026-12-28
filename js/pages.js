@@ -2,9 +2,12 @@
 const PAGES = [
   { id: 'hom-nay', t: 'Hôm nay', a: 'panda', k: 'trang chủ kế hoạch' },
   { id: 'lo-trinh', t: 'Lộ trình', a: 'rabbit', k: 'bài học khóa học' },
-  { id: 'pinyin', t: 'Pinyin', a: 'chick', k: 'phát âm thanh điệu thanh mẫu vận mẫu' },
+  { id: 'ki-nang', t: 'Kĩ năng', a: 'koala', k: '4 bốn kĩ năng nghe nói đọc viết' },
+  { id: 'luyen-nghe', t: 'Luyện nghe', a: 'koala', k: 'listening nghe hiểu hội thoại đoạn nghe luyện tai' },
   { id: 'luyen-noi', t: 'Luyện nói', a: 'duck', k: 'phát âm speaking nói đọc to micro ghi âm chấm điểm hskk' },
+  { id: 'luyen-doc', t: 'Luyện đọc', a: 'deer', k: 'reading đọc hiểu đoạn văn nhận mặt chữ' },
   { id: 'luyen-viet', t: 'Luyện viết', a: 'squirrel', k: 'tập viết chữ writing apple pencil bút ipad chép tay chấm điểm' },
+  { id: 'pinyin', t: 'Pinyin', a: 'chick', k: 'phát âm thanh điệu thanh mẫu vận mẫu' },
   { id: 'chu-han', t: 'Chữ Hán', a: 'cat', k: 'nét bộ thủ bút thuận thứ tự' },
   { id: 'tu-vung', t: 'Từ vựng', a: 'bear', k: 'từ điển hsk' },
   { id: 'ngu-phap', t: 'Ngữ pháp', a: 'owl', k: 'mẫu câu cấu trúc' },
@@ -22,6 +25,7 @@ const Pages = (() => {
   const home = () => {
     const nx = nextLesson(), due = dueCards().length, n = Object.keys(S.done).length, first = !n, d = daily();
     const task = (ok, href, a, t, sub) => `<a class="task ${ok ? 'ok' : ''}" href="${href}">${Art.face(a)}<span><b>${t}</b><small>${sub}</small></span><i class="tick">${ok ? Art.icon.check : Art.icon.next}</i></a>`;
+    const skill = (ok, id, a, t, sub) => `<a class="skt ${ok ? 'ok' : ''}" href="#${id}" aria-label="Luyện ${t.toLowerCase()}: ${sub.toLowerCase()}${ok ? ', hôm nay đã luyện' : ''}">${Art.face(a)}<span><b>${t}</b><small>${sub}</small></span>${ok ? `<i class="tick">${Art.icon.check}</i>` : ''}</a>`;
     return `<section class="stage"><div class="scenebox">${Deco.scene()}${Fx.petals()}</div>
       <div class="hello"><h1>${first ? 'Chào bạn, mình học tiếng Trung nhé!' : 'Chào bạn, hôm nay học tiếp nha!'}</h1>
       <p>${first ? 'Bắt đầu từ con số 0, mỗi ngày khoảng 15 phút. Học xong một bài là có thêm một bé thú về nhà.' : `Bạn đã xong ${n}/20 bài và đón ${n} bé thú về nhà.`}</p>
@@ -30,9 +34,7 @@ const Pages = (() => {
       <section class="today"><h2>Kế hoạch hôm nay</h2>
         ${didToday('l') > 0 && nx ? task(true, '#bai-' + nx.id, nx.a, 'Hôm nay đã xong một bài', `Học thêm được thì mở ${lessonName(nx)}`) : task(didToday('l') > 0, nx ? '#bai-' + nx.id : '#lo-trinh', nx ? nx.a : 'dragon', nx ? lessonName(nx) : 'Bạn đã học hết 20 bài', nx ? (nx.id < 5 ? 'Tập phát âm' : `${nx.words.length} từ mới, ${nx.dia.length} hội thoại`) : 'Mở lại bài nào bạn thích')}
         ${task(didToday('r') > 0 && !due, '#on-tap', 'fox', due ? `Ôn ${due} thẻ từ` : 'Ôn thẻ từ', due ? 'Đến lúc nhắc lại rồi' : didToday('r') > 0 ? 'Đã ôn xong, mai cáo nhắc tiếp' : n ? 'Hôm nay không có thẻ nào đến hạn' : 'Học xong bài 5 sẽ có thẻ đầu tiên')}
-        ${task(didToday('e') > 0, '#pinyin', 'chick', 'Luyện tai 10 câu', 'Đoán thanh điệu trong hai phút')}
-        ${task(didToday('s') > 0, '#luyen-noi', 'duck', 'Luyện nói một lượt', 'Đọc theo mẫu, xem đúng bao nhiêu phần trăm')}
-        ${task(didToday('h') > 0, '#luyen-viet', 'squirrel', Write.due().length ? `Viết lại ${Write.due().length} chữ` : 'Luyện viết vài chữ', Write.due().length ? 'Đến lúc viết lại cho nhớ' : 'Bằng bút hoặc ngón tay, đạt là có sao')}
+        <h3 class="fourh">Luyện đủ 4 kĩ năng</h3><div class="four">${skill(didToday('n') + didToday('e') > 0, 'luyen-nghe', 'koala', 'Nghe', 'Nghe một đoạn')}${skill(didToday('s') > 0, 'luyen-noi', 'duck', 'Nói', 'Đọc to theo mẫu')}${skill(didToday('d') > 0, 'luyen-doc', 'deer', 'Đọc', 'Đọc một đoạn')}${skill(didToday('h') > 0, 'luyen-viet', 'squirrel', 'Viết', Write.due().length ? `Viết lại ${Write.due().length} chữ` : 'Viết vài chữ')}</div>
       </section>
       <section class="daily"><h2>Câu hôm nay</h2><div class="dbox">${lineHTML(d)}<p>${esc(d.v)}</p><div class="row"><button class="btn soft" data-act="line" data-arg="${d.i}">${Art.icon.sound} Nghe</button><button class="btn soft" data-act="line" data-slow="1" data-arg="${d.i}">${Art.icon.slow} Nghe chậm</button></div></div></section>
       ${Exam.band()}
@@ -60,15 +62,18 @@ const Pages = (() => {
     if (t === 'Đã lưu') ws = ws.filter(isFav); else if (t !== 'Tất cả') ws = ws.filter(w => W(w).c === t);
     return `<p class="count">${ws.length} từ</p>${ws.length ? `<div class="wgrid">${ws.map(wordCard).join('')}</div>` : `<div class="emptybox">${Art.buddy('bear')}<p>${t === 'Đã lưu' && !q ? 'Chưa có từ nào được lưu. Bấm trái tim ở một từ để cất vào đây.' : 'Không thấy từ này trong 20 bài. Thử gõ ngắn hơn, hoặc gõ pinyin không dấu.'}</p></div>`}`;
   };
-  const words = () => hero('sky', 'bear', 'Tủ từ vựng', `${C.taught} từ, đủ 150 từ HSK 1 (bản cũ). Bấm vào thẻ để nghe, bấm trái tim để lưu.`) + `<div class="wrap">
+  const words = () => hero('sky', 'bear', 'Tủ từ vựng', `${C.taught} từ, đủ 150 từ HSK 1 bản cũ (HSK 2.0). Bấm vào thẻ để nghe, bấm trái tim để lưu.`) + `<div class="wrap">
     <label class="find">${Art.icon.search}<span class="vh">Tìm trong tủ từ vựng</span><input id="wq" type="search" value="${esc(UI.get('wq', ''))}" placeholder="Gõ tiếng Việt, pinyin hoặc chữ Hán" autocomplete="off"></label>
-    <div class="chips" role="group" aria-label="Chủ đề">${['Tất cả', 'Đã lưu', ...C.topics].map(t => `<button class="chip" data-act="topic" data-arg="${t}" aria-pressed="${t === UI.get('wt', 'Tất cả')}">${t}</button>`).join('')}</div><div id="wlist">${wordList()}</div></div>`;
+    <div class="chips" role="group" aria-label="Chủ đề">${['Tất cả', 'Đã lưu', ...C.topics].map(t => `<button class="chip" data-act="topic" data-arg="${t}" aria-pressed="${t === UI.get('wt', 'Tất cả')}">${t}</button>`).join('')}</div><div id="wlist">${wordList()}</div>
+    <section class="card prose wfoot"><h2>Trang ghi pinyin thế nào?</h2><ul><li>${zh('不')} và ${zh('一')} ghi theo thanh khi đọc: 不是 bú shì, 一个 yí gè. Từ điển thường ghi thanh gốc là bù và yī.</li><li>Hai thanh 3 đi liền vẫn viết dấu gốc: viết nǐ hǎo, còn đọc là ní hǎo. Thẻ nào như vậy đều có dòng “đọc là”.</li></ul><h2>So với đề thi HSK 1</h2><p>Trang có ${C.taught} từ, gồm đủ 150 từ của HSK 1 bản cũ (HSK 2.0). Đề cương mới (HSK 3.0, bản 2026) yêu cầu 300 từ ở cấp 1, trang có 176 từ trong số đó.</p></section></div>`;
 
   const gramCard = (g) => `<article class="card gram" id="g${g.id}"><h3>${esc(g.t)}</h3><div class="formula">${g.f.split(' + ').map((x, i) => `<span class="f${i % 4}">${esc(x)}</span>`).join('<i>+</i>')}</div><p>${esc(g.e)}</p>${g.x.map(s => `<div class="exl">${btnSound('line', s.i, 'Nghe câu')}<div>${lineHTML(s)}<p>${esc(s.v)}</p></div></div>`).join('')}</article>`;
+  /* slips Vietnamese learners often make, kept apart from the explanations so a wrong sentence is never taken for a model */
+  const slips = (l) => l.err ? `<article class="card gram slips"><h3>Lỗi hay gặp</h3>${l.err.map(([no, yes, why]) => { const d = { ...yes }, s = C.sent.find(x => x.t === d.t); return `<div class="slip"><p class="no">${Art.icon.close}<b>Sai</b>${zh(no)}</p><div class="yes">${Art.icon.check}<b>Đúng</b>${lineHTML(d)}${s ? btnSound('line', s.i, 'Nghe câu đúng') : ''}</div><p>${esc(why)}</p></div>`; }).join('')}</article>` : '';
   const grammar = () => {
     const cur = UI.get('gb', 0);
-    return hero('peach', 'owl', 'Sổ ngữ pháp', 'Mỗi mẫu câu đều có công thức, ví dụ và chỗ khác với tiếng Việt.') + `<div class="wrap"><div class="chips" role="group" aria-label="Bài">${[0, ...C.lessons.filter(l => l.gram).map(l => l.id)].map(i => `<button class="chip" data-act="gb" data-arg="${i}" aria-pressed="${i === cur}">${i ? 'Bài ' + i : 'Tất cả'}</button>`).join('')}</div>
-      ${C.lessons.filter(l => l.gram && (!cur || l.id === cur)).map(l => `<section><h2 class="gh">${Art.face(l.a)} <a href="#bai-${l.id}">${lessonName(l)}</a></h2><div class="gramgrid">${l.gram.map(gramCard).join('')}</div></section>`).join('')}</div>`;
+    return hero('peach', 'owl', 'Sổ ngữ pháp', 'Mỗi mẫu câu có công thức, ví dụ và chỗ khác với tiếng Việt. Mỗi bài có thêm mục lỗi hay gặp.') + `<div class="wrap"><div class="chips" role="group" aria-label="Bài">${[0, ...C.lessons.filter(l => l.gram).map(l => l.id)].map(i => `<button class="chip" data-act="gb" data-arg="${i}" aria-pressed="${i === cur}">${i ? 'Bài ' + i : 'Tất cả'}</button>`).join('')}</div>
+      ${C.lessons.filter(l => l.gram && (!cur || l.id === cur)).map(l => `<section><h2 class="gh">${Art.face(l.a)} <a href="#bai-${l.id}">${lessonName(l)}</a></h2><div class="gramgrid">${l.gram.map(gramCard).join('')}${slips(l)}</div></section>`).join('')}</div>`;
   };
 
   let deck = null;
@@ -78,7 +83,7 @@ const Pages = (() => {
     const x = W(w);
     box.innerHTML = `<section class="card flash ${deck.open ? 'open' : ''}"><div class="qtop"><span>Còn ${deck.q.length} thẻ</span>${Fx.trail('fox', deck.was || 0, (1 - deck.q.length / deck.n) * 100)}${Fx.btn()}</div>
       <button class="fc" data-act="flip" aria-label="Lật thẻ">${zh(w, 'huge')}${deck.open ? `${pyHTML(x.p)}<span class="bigvi">${esc(x.v)}</span><span class="hv">${x.h ? 'Hán Việt: ' + esc(x.h) : ''}</span>` : '<span class="hint">Nhớ nghĩa chưa? Bấm để lật thẻ</span>'}</button>
-      ${deck.open ? `<div class="row center"><button class="btn soft" data-act="grade" data-arg="0">Chưa nhớ</button><button class="btn" data-act="grade" data-arg="1">Nhớ rồi</button></div>` : ''}</section>`;
+      ${deck.open ? `<div class="row center"><button class="btn soft" data-act="word" data-arg="${esc(w)}">${Art.icon.sound} Nghe lại</button></div><div class="row center"><button class="btn soft" data-act="grade" data-arg="0">Chưa nhớ</button><button class="btn" data-act="grade" data-arg="1">Nhớ rồi</button></div>` : ''}</section>`;
   };
   const review = () => {
     const due = dueCards().length, all = Object.keys(S.w).length, few = !learned().length;
@@ -88,7 +93,7 @@ const Pages = (() => {
   };
   const result = (kind, again) => (ok, n, el) => { mark(kind); el.innerHTML = `<section class="card center fin">${Art.buddy(Deco.some()[0], '', ok / n >= .6 ? 'joy' : '')}<h2>Đúng ${ok}/${n} câu ngay lần đầu</h2>${Quiz.starRow(Fx.stars(ok, n))}<div class="row center">${again}</div></section>`; Fx.win({ ok, total: n, animal: Deco.some()[0], buttons: again + '<button class="btn soft" data-act="winclose">Đóng</button>' }); };
   const game = (k) => {
-    const el = $('#play') || $('#earBox'), p = pool(); deck = null;
+    const el = $('#play') || $('#earBox'), p = pool(); deck = null; if ($('.revtop')) $('.revtop').hidden = false;
     const again = `<button class="btn" data-act="game" data-arg="${k}">Chơi lại</button>`;
     if (k === 'nghe') Quiz.run(el, Quiz.words(p, p, Math.min(10, p.length)), result('r', again), 'Nghe và chọn');
     if (k === 'ghep') Quiz.match(el, p);
@@ -101,7 +106,7 @@ const Pages = (() => {
     const st = allStars(), gs = guests().length, more = 3 - st % 3;
     return hero('mint', 'pig', 'Nhà bé thú', n ? `Đã có ${n} bé về ở với bạn. Bấm vào từng bé để nghe tên tiếng Trung.` : 'Nhà còn trống. Học xong bài 1, gà con sẽ dọn về đầu tiên.') + `<div class="wrap">
       <div class="zoo">${C.lessons.map(l => { const ok = isDone(l.id); return `<${ok ? 'button data-act="pal" data-arg="' + l.a + '"' : 'a href="#bai-' + l.id + '"'} class="pet ${ok ? '' : 'off'}">${Art.buddy(l.a)}${ok ? `${zh(l.an.z)}${pyHTML(l.an.p)}<span>${l.an.v}</span>` : `<span>Học bài ${l.id} để đón</span>`}</${ok ? 'button' : 'a'}>`; }).join('')}</div>
-      <h2>Bạn mới ghé chơi</h2><p class="lead">Cứ 3 ngôi sao là có thêm một bé, tính cả sao bài học, sao luyện nói, sao luyện viết và sao thi tuần. ${gs < C.friends.length ? `Bạn đang có ${st} sao, thêm ${more} sao nữa là gặp ${C.friends[gs].v}.` : 'Bạn đã gặp đủ 20 bé rồi!'}</p>
+      <h2>Bạn mới ghé chơi</h2><p class="lead">Cứ 3 ngôi sao là có thêm một bé, tính cả sao bài học, sao luyện nghe, nói, đọc, viết và sao thi tuần. ${gs < C.friends.length ? `Bạn đang có ${st} sao, thêm ${more} sao nữa là gặp ${C.friends[gs].v}.` : 'Bạn đã gặp đủ 20 bé rồi!'}</p>
       <div class="zoo new">${C.friends.map((f, i) => i < gs ? `<button data-act="pal" data-arg="${f.a}" class="pet">${Art.buddy(f.a)}${zh(f.z)}${pyHTML(f.p)}<span>${f.v}</span></button>` : `<div class="pet off">${Art.buddy(f.a)}<span>Cần ${(i + 1) * 3} sao</span></div>`).join('')}</div>
       <div class="two"><section class="card"><h2>Tháng ${m + 1}</h2><div class="cal">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(x => `<b>${x}</b>`).join('')}${'<span></span>'.repeat(first)}${Array.from({ length: last }, (_, i) => { const k = today(new Date(y, m, i + 1)), on = S.days[k]; return `<span class="${on ? 'on' : ''} ${k === today() ? 'td' : ''}">${on ? Art.paw : ''}<em>${i + 1}</em></span>`; }).join('')}</div></section>
       <section class="card stats"><h2>Bạn đã đi được</h2><dl><div><dt>ngày liên tiếp</dt><dd>${streak()}</dd></div><div><dt>bài học</dt><dd>${n}<small>/20</small></dd></div><div><dt>từ trong thẻ</dt><dd>${Object.keys(S.w).length}</dd></div><div><dt>ngôi sao</dt><dd>${st}</dd></div></dl>
@@ -109,11 +114,15 @@ const Pages = (() => {
   };
 
   const about = () => hero('peach', 'sheep', 'Cách học', 'Mỗi ngày một chút, đều đặn quan trọng hơn học dồn.') + `<div class="wrap prose">
-    <h2>15 phút mỗi ngày</h2><ol class="plan"><li><b>4 phút</b> ôn thẻ từ đến hạn</li><li><b>6 phút</b> học một phần của bài mới: từ, hội thoại hoặc ngữ pháp</li><li><b>2 phút</b> luyện nói</li><li><b>3 phút</b> viết vài chữ bằng tay</li></ol>
-    <h2>Vì sao học theo thứ tự này?</h2><p>Trang đi theo trình tự mà các khoá cho người mới hay dùng: phát âm trước, rồi từ và câu, song song với viết chữ. Bốn bài đầu chỉ tập nghe và phát âm. Từ bài 5, mỗi bài có đủ sáu bước: từ mới, hội thoại, ngữ pháp, viết chữ, luyện nói, luyện tập.</p>
-    <p>Học hết 20 bài, bạn biết ${C.taught} từ, trong đó có đủ 150 từ của HSK 1 bản cũ. Đề cương HSK mới yêu cầu 300 từ ở cấp 1, nên nếu định đi thi, bạn cần học thêm và kiểm tra đề cương ở điểm thi.</p>
+    <h2>15 phút mỗi ngày</h2><ol class="plan"><li><b>4 phút</b> ôn thẻ từ đến hạn</li><li><b>6 phút</b> học một phần của bài mới: từ, hội thoại hoặc ngữ pháp</li><li><b>5 phút</b> luyện hai kĩ năng, hôm nay nghe và nói thì mai đọc và viết</li></ol>
+    <h2>Vì sao học theo thứ tự này?</h2><p>Trang đi theo trình tự mà các khoá cho người mới hay dùng: phát âm trước, rồi từ và câu, song song với viết chữ. Bốn bài đầu chỉ tập nghe và phát âm. Từ bài 5, mỗi bài có đủ tám bước: từ mới, hội thoại, ngữ pháp, rồi luyện nghe, nói, đọc, viết và bài luyện tập.</p>
+    <p>Học hết 20 bài, bạn biết ${C.taught} từ, trong đó có đủ 150 từ của HSK 1 bản cũ (HSK 2.0).</p>
+    <p>Đề cương mới (HSK 3.0, bản áp dụng từ tháng 7 năm 2026) yêu cầu 300 từ ở cấp 1. Trang có 176 từ trong số đó, còn thiếu 124 từ. Con số 500 từ bạn có thể gặp ở nơi khác là của chuẩn năm 2021. Kỳ thi đang chuyển từ bản cũ sang bản mới, nên trước khi đăng ký, hãy hỏi điểm thi xem đợt của bạn dùng bản nào.</p>
     <h2>Thi tuần để làm gì?</h2><p>Mỗi thứ Hai trang có một đề mới. Đề đủ 4 kĩ năng có 60 câu: 20 nghe, 20 đọc, 10 nói, 10 viết, mỗi bài học góp ba câu. Bạn cũng có thể chọn đề 40 câu chỉ nghe và đọc như HSK 1, hoặc đề chỉ hỏi những bài đã học. Đúng từ 60% được 2 sao, từ 80% được 3 sao. Các bài luyện tập cũng tính sao như vậy.</p>
     <p>Đây là đề mô phỏng, không phải đề thi thật. HSK 1 thật chỉ có nghe và đọc, còn nói thi ở một kỳ riêng tên là HSKK.</p>
+    <h2>Luyện nghe thế nào?</h2><p>Mỗi bài có một đoạn hội thoại mới, chỉ dùng từ đã học. Bạn đi qua ba chặng: nghe lấy ý khi chưa thấy chữ, nghe kĩ từng câu để bắt từ còn thiếu, rồi mới mở lời ra xem và đọc theo. Nghe trước khi nhìn chữ thì tai mới phải làm việc.</p>
+    <h2>Luyện đọc thế nào?</h2><p>Mỗi bài có một đoạn văn ngắn. Bạn nhận mặt vài chữ trước, đọc cả đoạn bằng chữ Hán, rồi trả lời câu hỏi. Quên từ nào thì bấm vào từ đó để xem nghĩa, cuối lượt trang gom lại để bạn cho vào thẻ ôn. Pinyin và nghĩa đang ẩn, cần thì bạn mở lên.</p>
+    <p>Cả hai phần đều tính theo số câu đúng ngay lần đầu: từ 60% là đạt, từ 80% được 3 sao.</p>
     <h2>Luyện nói chấm điểm thế nào?</h2><p>Bạn bấm micro rồi đọc theo mẫu. Trang so từng âm đầu, vần và thanh với giọng chuẩn, rồi cho biết bạn đúng bao nhiêu phần trăm và nên sửa chỗ nào. Một chữ đọc sai kéo điểm cả câu xuống khá nhiều, để bạn không bỏ sót.</p>
     <ul><li><b>Từ 60% là đạt</b>, được qua câu tiếp. Kỳ thi nói HSKK cũng lấy mốc đậu 60/100.</li><li><b>Từ 80% là tốt</b>, phần lớn âm và thanh đã chuẩn.</li></ul>
     <p>Điểm chỉ để tham khảo. Máy có thể nghe nhầm, nhất là khi phòng ồn hay micro để xa. Khi thấy lạ, hãy nghe lại giọng của bạn và giọng mẫu để so. Giọng của bạn được chấm ngay trên máy, không gửi đi và không lưu lại.</p>
@@ -124,9 +133,11 @@ const Pages = (() => {
     <p>Trên iPad, bạn viết bằng Apple Pencil và tựa tay lên màn hình được. Từ lúc bút chạm vào ô, trang chỉ nhận nét bút. Muốn viết bằng ngón tay thì tắt nút “Chỉ nhận bút” phía trên ô viết.</p>
     <h2>Mang tiến độ sang máy khác</h2><p>Mở <a href="#be-thu">Nhà bé thú</a>, bấm “Sao lưu tiến độ” để tải về một tệp nhỏ. Ở máy kia hoặc trang kia, bấm “Khôi phục tiến độ” rồi chọn tệp đó. Khôi phục chỉ cộng thêm, không làm mất phần bạn đã học ở máy đó.</p>
     <h2>Khi nghe và nói</h2><p>Nghe một lần, nói theo thật to, rồi nghe lại để so. Phần so sánh với âm tiếng Việt chỉ để dễ hình dung, hãy tin vào tai nghe hơn là chữ viết.</p>
+    <h2>Giọng đọc trong trang là của ai?</h2><ul><li><b>Người thật:</b> mọi âm tiết trong Phòng pinyin và ${C.taught - C.synth} trong ${C.taught} từ của bài học.</li><li><b>Máy đọc:</b> ${C.synth} từ còn lại, các câu, hội thoại, đoạn nghe và đoạn đọc.</li></ul>
+    <p>Mỗi câu máy đọc đều được hai chương trình nhận dạng tiếng Trung nghe lại và đo cao độ từng thanh. Câu nào sai hoặc chưa rõ thì thu lại. Chưa có người bản xứ nghe duyệt, nên nếu thấy chỗ nào lạ, bạn hãy nghe lại từng chữ trong Phòng pinyin, vì đó là giọng người thật.</p>
     <h2>Nguồn</h2><ul>
-      <li>Giọng đọc âm tiết và phần lớn từ đơn: <a href="https://github.com/hugolpz/audio-cmn">Audio-CMN</a> (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. Đã chỉnh âm lượng và nén lại, tên 考拉 ghép từ hai âm tiết, giữ nguyên giấy phép.</li>
-      <li>Câu, hội thoại, ${C.synth} từ còn lại và tên các bạn mới trong Nhà bé thú do máy đọc, dùng Kokoro (Apache 2.0).</li>
+      <li>Giọng đọc âm tiết và phần lớn từ đơn: <a href="https://github.com/hugolpz/audio-cmn">Audio-CMN</a> (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. Đã chỉnh âm lượng và nén lại, 了 và 的 cắt từ 为了 và 有的, 呢 rút ngắn từ âm né, tên 考拉 ghép từ hai âm tiết, giữ nguyên giấy phép.</li>
+      <li>Câu, hội thoại, đoạn nghe, đoạn đọc, ${C.synth} từ còn lại và tên các bạn mới trong Nhà bé thú do máy đọc, dùng Kokoro (Apache 2.0).</li>
       <li>Bộ nghe để chấm phát âm: mô hình Zipformer học từ WenetSpeech của <a href="https://github.com/k2-fsa/sherpa-onnx">k2-fsa</a> (Apache 2.0), chạy bằng ONNX Runtime Web (MIT).</li>
       <li>Nét chữ: <a href="https://hanziwriter.org">Hanzi Writer</a> (MIT) với dữ liệu Make Me a Hanzi (Arphic Public License).</li>
       <li>Phông chữ Khải: <a href="https://github.com/lxgw/LxgwWenKai">LXGW WenKai</a> (OFL). Phông Baloo 2, Nunito và Playpen Sans (OFL).</li>
@@ -136,11 +147,11 @@ const Pages = (() => {
     topic: (t) => { UI.set('wt', t); $$('[data-act=topic]').forEach(b => b.setAttribute('aria-pressed', b.dataset.arg === t)); $('#wlist').innerHTML = wordList(); },
     gb: (i) => { UI.set('gb', +i); Main.draw(); },
     game, ear: (k) => { const [t, f] = Pin.EAR[k]; Quiz.run($('#earBox'), Pin.many(f, 10), result('e', `<button class="btn" data-act="ear" data-arg="${k}">Làm lượt nữa</button>`), t); },
-    deck: () => { Quiz.stop(); let q = dueCards(); if (!q.length) q = pick(Object.keys(S.w).filter(W), 10); if (!q.length) q = C.lessons[4].words.slice(0, 8); deck = { q: q.slice(0, 30), n: Math.min(q.length, 30), open: false }; card(); $('#play').scrollIntoView({ block: 'start', behavior: 'smooth' }); },
+    deck: () => { Quiz.stop(); let q = dueCards(); if (!q.length) q = pick(Object.keys(S.w).filter(W), 10); if (!q.length) q = C.lessons[4].words.slice(0, 8); deck = { q: q.slice(0, 30), n: Math.min(q.length, 30), open: false }; $('.revtop').hidden = true; card(); $('#play .flash')?.scrollIntoView({ block: 'center', behavior: Fx.calm() ? 'auto' : 'smooth' }); },
     flip: () => { deck.open = !deck.open; Fx.snd.tap(); card(); if (deck.open) sayWord(deck.q[0]); },
     grade: (ok, b) => { deck.was = (1 - deck.q.length / deck.n) * 100; deck.run = ok === '1' ? (deck.run || 0) + 1 : 0; if (ok === '1') { Fx.snd.right(deck.run); Fx.burstAt(b, 12, 80); } else Fx.snd.wrong(); const w = deck.q.shift(); grade(w, ok === '1'); if (ok !== '1') { deck.q.push(w); } else mark('r'); deck.open = false; Store.save(); card(); },
     reset: () => { const d = $('#dlg'); d.innerHTML = `<h2>Xoá hết tiến độ?</h2><p>Bài đã học, thẻ từ, từ đã lưu và các bé thú sẽ mất, không lấy lại được.</p><div class="row"><button class="btn soft" data-act="close">Giữ lại</button><button class="btn" data-act="resetyes">Xoá và học lại</button></div>`; d.showModal(); },
     resetyes: () => { S = { ...empty(), epoch: Date.now() }; Store.save(); $('#dlg').close(); drawStreak(); Main.draw(); },
   };
-  return { 'hom-nay': home, 'lo-trinh': path, pinyin: Pin.page, 'luyen-noi': Speak.page, 'luyen-viet': Write.page, 'chu-han': Hanzi.page, 'tu-vung': words, 'ngu-phap': grammar, 'on-tap': review, 'be-thu': house, 'gioi-thieu': about, 'thi-tuan': () => Exam.page(), act, wordList, gramCard };
+  return { 'hom-nay': home, 'lo-trinh': path, pinyin: Pin.page, 'ki-nang': Skill.hub, 'luyen-nghe': () => Skill.page('nghe'), 'luyen-doc': () => Skill.page('doc'), 'luyen-noi': Speak.page, 'luyen-viet': Write.page, 'chu-han': Hanzi.page, 'tu-vung': words, 'ngu-phap': grammar, 'on-tap': review, 'be-thu': house, 'gioi-thieu': about, 'thi-tuan': () => Exam.page(), act, wordList, gramCard, slips };
 })();

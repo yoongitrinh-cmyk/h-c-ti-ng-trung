@@ -21,7 +21,8 @@
 .booth>.fb{margin:0 0 16px}.spoff{background:var(--peach);border-radius:20px;padding:14px 20px}.spoff h3{margin:0 0 6px}.spoff ul{margin:0;padding-left:20px}.spoff li{margin-bottom:6px}.spoff label:focus-within{outline:3px solid #6f4bb8;outline-offset:2px}
 
 /* choosing what to practise */
-.spless{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x proximity}.spless .chip{flex:none;scroll-snap-align:center}
+.spless .chip{white-space:pre}.putoff{margin:0 auto 12px;text-align:center;font-weight:600;color:var(--berryd)}
+@media(max-width:699px){.spless{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}.spless .chip{padding-inline:0;justify-content:center;text-align:center}.spless .chip span{display:none}.spless::before{content:"Chọn bài";grid-column:1/-1;font-weight:700}}
 .spsets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;max-width:760px}.spset{display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-align:left;background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 4px 0 var(--line)}.spset:hover{background:#ffe8ee}.spset:active{transform:translateY(4px);box-shadow:none}.spset>.ico{width:48px;height:48px;padding:11px;border-radius:50%;background:var(--rose);color:var(--berryd)}.spset>span:not(.spbest){flex:1 1 130px}.spset b{display:block;font-size:20px;line-height:1.25}.spset small{display:block}.spbest{text-align:right}
 .sprule{max-width:760px;margin-top:18px}
 .splow{display:grid;gap:8px;max-width:420px;margin:0 auto 16px;text-align:left}.splow>div{display:flex;align-items:center;gap:12px}.splow>div>span{flex:1}.splow .kai{font-size:26px}.splow .py{white-space:normal}.splow b.good{color:#1c5e39}.splow b.ok{color:#7a4a00}.splow b.bad{color:#98233f}
