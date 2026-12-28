@@ -46,4 +46,9 @@
   BODY.seal = () => p('M36 100q-10 40 20 44q40 4 52-6q12-6 10-16q-8-4-16 4q-14 4-18-26z', '#dbe6f3') + el(58, 126, 18, 15, '#fff') + both(p('M34 122q-20 4-20 18q14 4 26-8z', '#c7d7ea')) + scarf('#ff9db6', '#f07f9d') + put('seal', 0, 0, 1);
   Art.keys.push(...Object.keys(F).filter(k => !Art.keys.includes(k)));
   Art.friends = Object.keys(F).slice(20);
+
+  /* animals of the lessons added later, kept out of the list of visiting friends */
+  F.butterfly = ['#c9b5f2', '#fff3e2', () => both(p('M56 62Q44 8 16 14Q-6 22 4 50Q12 72 54 72z', '#c9b5f2') + p('M54 72Q14 66 10 90Q10 112 32 112Q50 110 56 86z', '#ffb3c6') + el(20, 36, 9, 11, '#e6dbfb') + el(28, 94, 7, 7, '#ffd9e2') + line('M54 36q-3-17-13-22', 3) + el(40, 13, 4.200, 4.200, INK)) + head('#ffe6ae', 31, 30, 66) + eyes(13, 65) + cheeks(21, 77) + mouth(76)];
+  BODY.butterfly = () => el(60, 116, 15, 27, '#ffe6ae') + line('M47 112q13 6 26 0M48 124q12 6 24 0', 4.500, '#f3c778') + put('butterfly', 0, 6, 1) + bow(60, 102, .8, '#ff9db6', '#e8638a');
+  Art.keys.push('butterfly');
 })();

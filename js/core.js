@@ -166,10 +166,13 @@ const btnSound = (act, arg, label, slow = false) => `<button class="snd" data-ac
 const isMay = (w) => C.may.includes(w), MAY = '<span class="may">Giọng máy</span>';
 const mayNote = (what = 'Các câu ở đây') => `<p class="maynote">${MAY} ${what} do máy đọc, chưa có người bản xứ duyệt. Muốn nghe người thật đọc từng âm, bạn mở <a href="#pinyin">Phòng pinyin</a>.</p>`;
 const favBtn = (w) => `<button class="fav" data-act="fav" data-arg="${esc(w)}" aria-pressed="${isFav(w)}" aria-label="Lưu từ ${esc(w)}">${Art.icon.heart}</button>`;
-/* one sentence: pinyin over each word, tap a word for its meaning */
-function lineHTML(d) {
-  return `<span class="ln" lang="zh-Hans">${d.t.split(' ').map((t, i) => isPun(t) ? `<span class="pun kai">${t}</span>` : `<button class="tok" data-act="tok" data-arg="${esc(t)}"><span class="p">${pyHTML(d.o?.[i] || W(t).p)}</span>${zh(t)}</button>`).join('')}</span>`;
+/* the words of a sentence in a row. A mark stays with the word before it, an opening quote with the word after it, so no line of text starts with a comma */
+function inLine(d, word, cls = '') {
+  const g = []; d.t.split(' ').forEach((t, i) => { const h = isPun(t) ? `<span class="pun kai">${t}</span>` : word(t, i), was = g.at(-1); if (was && (was.open || (isPun(t) && t !== '“'))) { was.h += h; was.n++; was.open = t === '“'; } else g.push({ h, n: 1, open: t === '“' }); });
+  return `<span class="ln ${cls}" lang="zh-Hans">${g.map(x => x.n > 1 ? `<span class="keep">${x.h}</span>` : x.h).join('')}</span>`;
 }
+/* one sentence: pinyin over each word, tap a word for its meaning */
+const lineHTML = (d) => inLine(d, (t, i) => `<button class="tok" data-act="tok" data-arg="${esc(t)}"><span class="p">${pyHTML(d.o?.[i] || W(t).p)}</span>${zh(t)}</button>`);
 const tabs = (id, list, cur) => `<div class="tabs" role="tablist" id="${id}">${list.map(([k, t]) => `<button role="tab" data-act="tab" data-arg="${id}:${k}" aria-selected="${k === cur}">${t}</button>`).join('')}</div>`;
 /* the row of buttons that chooses a lesson; on phones only the numbers show, so all of them fit without scrolling sideways */
 const lessonChips = (act, cur, ids = C.lessons.map(x => x.id), pre = '') => `<div class="chips spless" role="group" aria-label="Chọn bài">${ids.map(i => `<button class="chip" data-act="${act}" data-arg="${pre}${i}" aria-pressed="${i === cur}" aria-label="Bài ${i}"><span>Bài </span>${i}</button>`).join('')}</div>`;

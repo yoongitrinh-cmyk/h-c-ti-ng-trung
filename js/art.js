@@ -1,4 +1,4 @@
-/* All drawings on the site: 20 animal faces, small chibi bodies with scarves and bows, and shared pieces. */
+/* All drawings on the site: the animal faces, small chibi bodies with scarves and bows, and shared pieces. */
 const Art = (() => {
   const INK = '#4b2e3e';
   const el = (x, y, rx, ry, f, extra = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${extra}/>`;

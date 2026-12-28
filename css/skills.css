@@ -9,7 +9,7 @@
 [data-act=skplay].going{background:var(--rose)}.skscript .toggles,.sktextcard .toggles{margin:0}.skscript .toggles{margin-bottom:6px}
 .sktextcard header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:6px}.sktextcard h2{margin:0}
 .pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:4px 8px;border-radius:16px;margin-inline:-8px}.pl.on{background:var(--butter)}.pl .tok .kai{font-size:30px}.pl .vi{margin:0 0 6px 4px;color:var(--soft)}.pl .pw{grid-column:1/-1;margin:6px 0 -4px 4px;font-size:15px;color:var(--soft)}
-.skq .quiz .fb .tok .p,.nopy .exl .tok .p{visibility:visible;height:auto}
+.skq .quiz .fb .tok .p,.nopy .exl .tok .p{visibility:visible;height:auto;width:auto}
 .qv{font:600 22px/1.4 "Baloo 2",Nunito,sans-serif}.qv .kai,.opts.long .opt .kai{font-size:25px}.above{flex-basis:100%;margin:0}.quiz .opts.long .opt{padding-left:16px;min-height:60px}.quiz .ask .ev{display:block}.quiz .fb .exl{padding:4px 0}
 .quiz .asktext .ln.flat{justify-content:center}.opt.ear{flex-direction:row;gap:12px;font-size:19px}.opt.ear .ico{width:32px;height:32px;color:var(--berry)}.quiz .asktext .hole{margin:0 3px}
 

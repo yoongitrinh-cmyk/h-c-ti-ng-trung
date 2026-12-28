@@ -21,7 +21,7 @@ const Skill = (() => {
   const say = (d) => btnSound('line', d.i, 'Nghe câu');
   const full = (d) => `<div class="exl">${say(d)}<div>${lineHTML(d)}<p>${esc(d.v)}</p></div></div>`;
   /* a sentence that cannot be tapped, so it gives nothing away: hole = the word left out, py = with pinyin */
-  const flat = (d, py, hole = -1) => `<span class="ln flat" lang="zh-Hans">${d.t.split(' ').map((t, i) => isPun(t) ? `<span class="pun kai">${t}</span>` : `<span class="tok">${py ? `<span class="p">${i === hole ? '&nbsp;' : pyHTML(d.o?.[i] || W(t).p)}</span>` : ''}${i === hole ? '<span class="hole">?</span>' : zh(t)}</span>`).join('')}</span>`;
+  const flat = (d, py, hole = -1) => inLine(d, (t, i) => `<span class="tok">${py ? `<span class="p">${i === hole ? '&nbsp;' : pyHTML(d.o?.[i] || W(t).p)}</span>` : ''}${i === hole ? '<span class="hole">?</span>' : zh(t)}</span>`, 'flat');
   const known = (n) => { const w = C.lessons.filter(l => l.words && l.id <= n).flatMap(l => l.words); return w.length >= 10 ? w : C.lessons.slice(4, 7).flatMap(l => l.words); };
   /* wrong answers look like the right one: about as long, never the same sound or meaning */
   const near = (w, pool, k) => { const used = new Set([W(w).p, W(w).v]), o = []; for (const y of shuffle(pool).sort((a, b) => Math.abs(a.length - w.length) - Math.abs(b.length - w.length))) { if (used.has(W(y).p) || used.has(W(y).v)) continue; used.add(W(y).p); used.add(W(y).v); o.push(y); if (o.length === k) break; } return o; };
@@ -129,14 +129,14 @@ const Skill = (() => {
   const star = (r, k) => { const x = S[ROOM[r].f]?.[k]; return x ? `<span class="spbest">${Quiz.starRow(Fx.stars(x.m, 100))}<small>Cao nhất ${x.m}%</small></span>` : '<small>Chưa luyện</small>'; };
   const cards = (r, n) => `<div class="spsets">${sets(r, n).map((s, i) => `<button class="spset p${i}" data-act="skgo" data-arg="${r}:${s[0]}">${Art.icon[ROOM[r].icon]}<span><b>${s[1]}</b><small>${s[2]}</small></span>${star(r, s[0])}</button>`).join('')}</div>`;
   const rule = (r, n) => `<p class="note sprule">${n < 5 ? `Bốn bài đầu chỉ tập âm. Đoạn văn để ${ROOM[r].name} hiểu có từ bài 5. ` : ''}${n < 5 ? ROOM[r].rule.replace(/^[^.]+\. /, '') : ROOM[r].rule}</p>${n < 5 ? '' : mayNote(r === 'nghe' ? 'Đoạn nghe' : 'Đoạn đọc mẫu')}`;
-  const page = (r) => { const o = ROOM[r], nx = nextLesson(), n = UI.get('sk' + r, nx ? Math.max(1, nx.id - 1) : 20); return hero(o.tint, o.a, o.t, o.sub) + `<div class="wrap">${lessonChips('sklesson', n, undefined, r + ':')}<div id="skbox"><h2>Bài ${n}: ${C.lessons[n - 1].t}</h2>${cards(r, n)}${rule(r, n)}</div></div>`; };
+  const page = (r) => { const o = ROOM[r], nx = nextLesson(), n = UI.get('sk' + r, nx ? Math.max(1, nx.id - 1) : C.lessons.length); return hero(o.tint, o.a, o.t, o.sub) + `<div class="wrap">${lessonChips('sklesson', n, undefined, r + ':')}<div id="skbox"><h2>Bài ${n}: ${C.lessons[n - 1].t}</h2>${cards(r, n)}${rule(r, n)}</div></div>`; };
   const panel = (r) => (l) => `<div id="skbox"><p class="lead">${l.id < 5 ? (r === 'nghe' ? 'Nghe kĩ rồi chọn. Âm nào hay nhầm thì nghe chậm lại.' : 'Nhìn pinyin mà đọc được là bạn tự tra được mọi từ.') : ROOM[r].lead}</p>${cards(r, l.id)}${rule(r, l.id)}</div>`;
   /* lessons practised in a skill, for the page that shows all four */
   const lessons = (o) => new Set(Object.keys(o || {}).map(k => parseInt(k))).size;
   const ALL = [
-    { id: 'luyen-nghe', a: 'koala', c: 'sky', t: 'Nghe', d: 'Đoạn hội thoại mới cho từng bài, nghe hiểu rồi mới xem lời', n: () => [lessons(S.li), 20, 'bài'] },
-    { id: 'luyen-noi', a: 'duck', c: 'butter', t: 'Nói', d: 'Đọc theo mẫu, máy chấm đúng bao nhiêu phần trăm', n: () => [lessons(S.sp), 20, 'bài'] },
-    { id: 'luyen-doc', a: 'deer', c: 'lilac', t: 'Đọc', d: 'Đoạn văn ngắn toàn từ đã học, bấm vào từ là hiện nghĩa', n: () => [lessons(S.re), 20, 'bài'] },
+    { id: 'luyen-nghe', a: 'koala', c: 'sky', t: 'Nghe', d: 'Đoạn hội thoại mới cho từng bài, nghe hiểu rồi mới xem lời', n: () => [lessons(S.li), C.lessons.length, 'bài'] },
+    { id: 'luyen-noi', a: 'duck', c: 'butter', t: 'Nói', d: 'Đọc theo mẫu, máy chấm đúng bao nhiêu phần trăm', n: () => [lessons(S.sp), C.lessons.length, 'bài'] },
+    { id: 'luyen-doc', a: 'deer', c: 'lilac', t: 'Đọc', d: 'Đoạn văn ngắn toàn từ đã học, bấm vào từ là hiện nghĩa', n: () => [lessons(S.re), C.lessons.length, 'bài'] },
     { id: 'luyen-viet', a: 'squirrel', c: 'mint', t: 'Viết', d: 'Tập viết chữ Hán bằng bút hoặc ngón tay, có chấm điểm', n: () => [Object.keys(S.wr || {}).length, 0, 'chữ'] },
   ];
   const hub = () => hero('sky', 'panda', 'Bốn kĩ năng', 'Nghe, nói, đọc, viết: mỗi ngày một ít, đều cả bốn.') + `<div class="wrap"><div class="hubs">${ALL.map(x => { const [k, m, u] = x.n(); return `<a class="hubc ${x.c}" href="#${x.id}">${Art.face(x.a)}<span><b>${x.t}</b><small>${x.d}</small><em>${k ? `Đã luyện ${k}${m ? '/' + m : ''} ${u}` : 'Chưa luyện lần nào'}</em></span>${Art.icon.next}</a>`; }).join('')}</div></div>`;

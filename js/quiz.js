@@ -65,7 +65,8 @@ const Quiz = (() => {
   /* matching pairs */
   let M = null;
   function match(el, ws) {
-    const six = pick(ws, 6), a = shuffle(six), b = shuffle(six); M = { el, left: 6, sel: null, miss: 0, t: Date.now() };
+    const six = []; for (const w of shuffle(ws)) { if (six.length < 6 && six.every(x => W(x).v !== W(w).v)) six.push(w); } /* 这儿 and 这里 mean the same, so only one of them plays */
+    const a = shuffle(six), b = shuffle(six); M = { el, left: six.length, sel: null, miss: 0, t: Date.now() };
     el.innerHTML = `<section class="quiz card"><div class="qtop"><span>Ghép chữ với nghĩa</span></div><div class="match">${a.map((w, i) => `<button class="opt" data-act="mt" data-arg="z:${esc(w)}">${zh(w, 'mid')}</button><button class="opt" data-act="mt" data-arg="v:${esc(b[i])}"><span>${esc(W(b[i]).v)}</span></button>`).join('')}</div><div class="fb" role="status" hidden></div></section>`;
     el.scrollIntoView({ block: 'start' });
   }

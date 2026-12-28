@@ -19,7 +19,7 @@ const Lesson = (() => {
   const quiz = (l) => { const p = C.lessons.filter(x => x.words && x.id <= l.id).flatMap(x => x.words); return [...Quiz.words(l.words, p.length >= 10 ? p : C.lessons.slice(4, 7).flatMap(x => x.words), 8), ...Quiz.lines([...l.dia.flatMap(d => d.lines), ...l.gram.flatMap(g => g.x)].filter(s => /[。？！]/.test(s.t)), 3)]; };
   const stepsOf = (l) => SOUND[l.id] || [['Từ mới', words], ['Hội thoại', dialogs], ['Ngữ pháp', gram], ...SKILLS, ['Luyện viết', Write.panel], ['Luyện tập', 'quiz', quiz]];
   const page = (n) => {
-    const l = C.lessons[n - 1], st = stepsOf(l), cur = Math.min(UI.get('st' + n, 0), st.length - 1), s = st[cur], tint = ['butter', 'rose', 'sky', 'lilac'][C.stages.findIndex(x => x.b.includes(n))];
+    const l = C.lessons[n - 1], st = stepsOf(l), cur = Math.min(UI.get('st' + n, 0), st.length - 1), s = st[cur], tint = ['butter', 'rose', 'sky', 'lilac', 'mint'][C.stages.findIndex(x => x.b.includes(n))];
     if (l.words) Sound.pack('bai-' + String(n).padStart(2, '0')).catch(() => { });
     return `<header class="hero lesson ${tint}"><div><a class="back" href="#lo-trinh">${Art.icon.prev} Lộ trình</a><h1>Bài ${n}: ${l.t.replace('Cảm ơn', 'Cảm\u00a0ơn')}</h1>${l.zh ? `<p class="lzh">${zh(l.zh)}</p>` : `<p>${l.sub}</p>`}<ul class="goals">${l.goal.map(g => `<li>${g}</li>`).join('')}</ul></div>${Deco.trio(l.a)}</header>
       <div class="wrap"><ol class="stepper ${st.length > 5 ? 'many' : ''}" style="--n:${st.length}">${st.map((x, i) => `<li><button data-act="step" data-arg="${n}:${i}" ${i === cur ? 'aria-current="step"' : ''} class="${i < cur || isDone(n) ? 'was' : ''}"><i>${i < cur || isDone(n) ? Art.icon.check : i + 1}</i><span>${x[0]}</span></button></li>`).join('')}</ol>

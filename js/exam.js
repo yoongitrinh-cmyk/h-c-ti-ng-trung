@@ -1,7 +1,8 @@
 /* Weekly test: a new paper every Monday. 40 questions like HSK 1 (20 listening, 20 reading), and, for all four skills,
-   20 more: 10 speaking in the manner of HSKK and 10 writing. Each of the 20 lessons gives one question to each third. */
+   20 more: 10 speaking in the manner of HSKK and 10 writing. A paper is made from 20 lessons, each giving one question to each third.
+   With more lessons than that, the four on sounds always stay and the others are drawn by lot, so a paper keeps its 60 questions. */
 const Exam = (() => {
-  const EV = 3, DRAFT = KEY + 'thi'; // raise EV whenever the papers change, so half-done ones are dropped
+  const EV = 4, DRAFT = KEY + 'thi'; // raise EV whenever the papers change, so half-done ones are dropped
   /* ---------- picture and answer tables ---------- */
   const PW = { 老师: 'laoshi', 水: 'shui', 茶: 'cha', 朋友: 'pengyou', 高兴: 'gaoxing', 学生: 'xuesheng', 医生: 'yisheng', 二: 'n2', 三: 'n3', 四: 'n4', 五: 'n5', 六: 'n6', 七: 'n7', 八: 'n8', 九: 'n9', 十: 'n10', 家: 'jia', 猫: 'mao', 狗: 'gou', 爱: 'ai', 生日: 'cake3', 晚上: 'wanshang', 睡觉: 'shuijiao', 米饭: 'mifan', 面条: 'miantiao', 水果: 'shuiguo', 苹果: 'pingguo', 奶茶: 'naicha', 杯子: 'beizi', 钱: 'qian', 商店: 'shangdian', 衣服: 'yifu', 桌子: 'zhuozi', 椅子: 'yizi', 学校: 'xuexiao', 医院: 'yiyuan', 书: 'shu', 冷: 'leng', 热: 're', 下雨: 'xiayu', 下雪: 'xiaxue', 伞: 'san', 手机: 'shouji', 电视: 'dianshi', 电脑: 'diannao', 打电话: 'dianhua', 音乐: 'yinyue', 飞机: 'feiji', 出租车: 'chuzuche', 地铁: 'ditie', 礼物: 'liwu' };
   /* pictures of one kind make harder wrong answers; those listed in TWIN could both be right, so they never meet */
@@ -15,12 +16,14 @@ const Exam = (() => {
     ['猫在桌子上。', 'cat-on-zhuozi', 'cat-under-zhuozi dog-on-zhuozi'], ['狗在椅子下面。', 'dog-under-yizi', 'dog-on-yizi cat-under-yizi'], ['狗在桌子下。', 'dog-under-zhuozi', 'dog-on-zhuozi dog-under-yizi'], ['她在医院工作。', 'yiyuan', 'xuexiao shangdian'], ['老师在学校。', 'xuexiao', 'yiyuan jia'], ['杯子里有水。', 'shui', 'zhuozi yizi'],
     ['我喜欢学习汉语。', 'shu', 'mifan feiji'], ['这本书怎么样？', 'shu', 'dianshi yinyue'], ['读“书”。', 'shu', 'shouji yifu'], ['明天会下雨。', 'xiayu', 'xiaxue re'], ['北京今天下雪。', 'xiaxue', 'xiayu re'], ['明天会很热。', 're', 'leng xiayu'], ['你有伞吗？', 'san', 'yifu shouji'],
     ['我在看电视呢。', 'dianshi', 'diannao shu'], ['她在打电话。', 'dianhua', 'dianshi yinyue'], ['它在睡觉呢。', 'shuijiao', 'mifan yinyue'], ['我在听音乐。', 'yinyue', 'dianshi shu'], ['我有电脑。', 'diannao', 'dianshi shouji'], ['没有，他在玩手机。', 'shouji', 'dianshi shu'],
-    ['我坐飞机去。', 'feiji', 'ditie chuzuche'], ['我坐地铁来。你呢？', 'ditie', 'feiji chuzuche'], ['我们坐出租车去吧。', 'chuzuche', 'feiji ditie'], ['我吃了两个苹果。', 'pingguo', 'naicha miantiao'], ['他回家了。', 'jia', 'yiyuan xuexiao'], ['我和朋友去商店了。', 'shangdian', 'yiyuan jia'], ['你看见我的小猫了吗？', 'mao', 'gou liwu']];
+    ['我坐飞机去。', 'feiji', 'ditie chuzuche'], ['我坐地铁来。你呢？', 'ditie', 'feiji chuzuche'], ['我们坐出租车去吧。', 'chuzuche', 'feiji ditie'], ['我吃了两个苹果。', 'pingguo', 'naicha miantiao'], ['他回家了。', 'jia', 'yiyuan xuexiao'], ['我和朋友去商店了。', 'shangdian', 'yiyuan jia'], ['你看见我的小猫了吗？', 'mao', 'gou liwu'],
+    ['你好，这里有医院吗？', 'yiyuan', 'xuexiao shangdian'], ['坐地铁去吧。', 'ditie', 'feiji chuzuche'], ['这些书很有意思。', 'shu', 'shouji yifu'], ['老师们都在学校。', 'xuexiao', 'yiyuan shangdian'], ['它们是我的猫。', 'mao', 'gou shuiguo'], ['你的手机在这儿。', 'shouji', 'shu yifu']];
   /* question, answer, topic: wrong answers always come from another topic */
   const QA = [['你好吗？', '我很好。', 'khoe'], ['您好吗？', '我很好。', 'khoe'], ['你们好！', '老师好！', 'chao'], ['对不起！', '没关系。', 'lich'], ['谢谢你！', '不客气。', 'lich'], ['你喝水吗？', '我不喝，谢谢。', 'an'], ['你叫什么名字？', '我叫王明。', 'ten'], ['她是谁？', '她是我的朋友。', 'ten'], ['她叫什么名字？', '她叫安娜。', 'ten'], ['你是哪国人？', '我是越南人。', 'nuoc'], ['你是中国人吗？', '是，我是北京人。', 'nuoc'], ['王先生是老师吗？', '不是，他是医生。', 'ten'],
     ['你几岁？', '我六岁。', 'tuoi'], ['你今年多大？', '我二十三岁。', 'tuoi'], ['你家有几口人？', '我家有四口人。', 'nha'], ['王先生有儿子吗？', '没有，他有两个女儿。', 'nha'], ['他女儿几岁？', '一个五岁，一个八岁。', 'tuoi'], ['今天几月几号？', '今天八月十五号。', 'gio'], ['今天星期几？', '今天星期三。', 'gio'], ['你的生日是什么时候？', '明天是我的生日。', 'gio'], ['现在几点？', '现在十二点十分。', 'gio'], ['你早上几点起床？', '我六点半起床。', 'gio'], ['你晚上几点睡觉？', '我晚上十一点睡觉。', 'gio'],
     ['你想吃什么？', '我想吃米饭和中国菜。', 'an'], ['你想喝什么？', '我想喝一杯奶茶。', 'an'], ['你喜欢吃水果吗？', '喜欢，我喜欢吃苹果。', 'an'], ['这件衣服多少钱？', '八十块。', 'tien'], ['你想买什么东西？', '我想买一些水果。', 'an'], ['我的猫在哪儿？', '猫在桌子上。', 'dau'], ['你妈妈在哪儿工作？', '她在医院工作。', 'dau'], ['医院在哪儿？', '在学校后面。', 'dau'], ['你会说汉语吗？', '会，我会说一点儿。', 'biet'], ['你会写汉字吗？', '我会读，不会写。', 'biet'],
-    ['明天天气怎么样？', '明天会下雨。', 'troi'], ['河内冷吗？', '不冷，河内太热了！', 'troi'], ['喂，你在做什么呢？', '我在看电视呢。', 'dau'], ['你妈妈呢？', '她在打电话。', 'dau'], ['小猫呢？', '它在睡觉呢。', 'dau'], ['你去哪儿？', '我去北京。', 'dau'], ['你怎么去？', '我坐飞机去。', 'xe'], ['你怎么来学校？', '我坐地铁来。你呢？', 'xe'], ['昨天你去哪儿了？', '我和朋友去商店了。', 'dau'], ['你买了什么？', '我买了一本书和一些礼物。', 'an'], ['你看见我的小猫了吗？', '我没看见。', 'dau'], ['你觉得学汉语怎么样？', '很有意思！', 'thay']];
+    ['明天天气怎么样？', '明天会下雨。', 'troi'], ['河内冷吗？', '不冷，河内太热了！', 'troi'], ['喂，你在做什么呢？', '我在看电视呢。', 'dau'], ['你妈妈呢？', '她在打电话。', 'dau'], ['小猫呢？', '它在睡觉呢。', 'dau'], ['你去哪儿？', '我去北京。', 'dau'], ['你怎么去？', '我坐飞机去。', 'xe'], ['你怎么来学校？', '我坐地铁来。你呢？', 'xe'], ['昨天你去哪儿了？', '我和朋友去商店了。', 'dau'], ['你买了什么？', '我买了一本书和一些礼物。', 'an'], ['你看见我的小猫了吗？', '我没看见。', 'dau'], ['你觉得学汉语怎么样？', '很有意思！', 'thay'],
+    ['你喜欢哪个？', '我喜欢这个。你呢？', 'an'], ['你好，这里有医院吗？', '这里没有，医院在那边。', 'dau'], ['我怎么去那里？', '坐地铁去吧。', 'xe'], ['那些人是谁？', '他们是我的同学。', 'ten'], ['你家在哪里？', '我住在河内。', 'dau']];
   const SPELL = [['Số 6 viết pinyin thế nào cho đúng?', 'liù', 'lìu', 'líu'], ['“hao” mang thanh 3 viết thế nào?', 'hǎo', 'haǒ', 'hào'], ['Viết là nǐ hǎo, còn đọc thành gì?', 'ní hǎo', 'nǐ háo', 'nì hǎo'], ['不是 (không phải) đọc thế nào?', 'bú shì', 'bù shì', 'bǔ shì'], ['一个 (một cái) đọc thế nào?', 'yí gè', 'yī gè', 'yì gè'], ['一天 (một ngày) đọc thế nào?', 'yì tiān', 'yī tiān', 'yí tiān'], ['学 (học) viết pinyin thế nào cho đúng?', 'xué', 'xüé', 'xúe'], ['女 (con gái) viết pinyin thế nào cho đúng?', 'nǚ', 'nǔ', 'nù'], ['不喝 (không uống) đọc thế nào?', 'bù hē', 'bú hē', 'bǔ hē'], ['五 (số 5) viết pinyin thế nào cho đúng?', 'wǔ', 'uǔ', 'wù'], ['水 (nước) viết pinyin thế nào cho đúng?', 'shuǐ', 'shǔi', 'shuì'], ['狗 (chó) viết pinyin thế nào cho đúng?', 'gǒu', 'goǔ', 'gòu'], ['一本 (một quyển) đọc thế nào?', 'yì běn', 'yí běn', 'yī běn'], ['谢 (cảm ơn) viết pinyin thế nào cho đúng?', 'xiè', 'xìe', 'xiē']];
   const PART = {
     n1: ['Nghe', 'Nghe âm, chọn đáp án đúng'], n2: ['Nghe', 'Nghe từ, xem tranh đúng hay sai'], n3: ['Nghe', 'Nghe câu, chọn tranh đúng'], n4: ['Nghe', 'Nghe câu hỏi, chọn câu trả lời'], n5: ['Nghe', 'Nghe câu, chọn nghĩa đúng'],
@@ -30,7 +33,7 @@ const Exam = (() => {
   };
   const SEC = ['Nghe', 'Đọc', 'Nói', 'Viết'];
   /* sentences that can be said in another order too, besides moving the time word around the subject */
-  const ALSO = { '认识你很高兴。': '很高兴认识你', '老师和学生都很高兴。': '学生和老师都很高兴', '你的生日是什么时候？': '什么时候是你的生日', '明天是我的生日。': '我的生日是明天', '我想吃米饭和中国菜。': '我想吃中国菜和米饭', '我和朋友去商店了。': '朋友和我去商店了', '我喜欢这个杯子。': '这个杯子我喜欢', '我住在河内。': '我在河内住' };
+  const ALSO = { '认识你很高兴。': '很高兴认识你', '老师和学生都很高兴。': '学生和老师都很高兴', '你的生日是什么时候？': '什么时候是你的生日', '明天是我的生日。': '我的生日是明天', '我想吃米饭和中国菜。': '我想吃中国菜和米饭', '我和朋友去商店了。': '朋友和我去商店了', '我喜欢这个杯子。': '这个杯子我喜欢', '我住在河内。': '我在河内住', '我觉得那个很漂亮。': '那个我觉得很漂亮', '你想买哪个？': '哪个你想买', '那些人是谁？': '谁是那些人' };
   const WHEN = new Set(['今天', '明天', '昨天', '现在', '今年', '早上', '晚上', '中午', '上午']), WHO = new Set(['我', '你', '他', '她', '它', '我们', '北京', '河内']);
   const orders = (s) => {
     const k = s.t.split(' ').filter(t => !isPun(t)), o = [k.join('')]; if (ALSO[flat(s)]) o.push(ALSO[flat(s)]);
@@ -45,7 +48,7 @@ const Exam = (() => {
   const flat = (s) => s.t.replace(/ /g, '');
   let bySent = null; const find = (t) => { bySent ||= C.sent.reduce((m, s) => { (m[flat(s)] ||= s); return m; }, {}); return bySent[t]; };
   /* a sentence as plain text with pinyin on top; hole = index of the word left out */
-  const text = (d, hole = -1) => `<span class="ln flat" lang="zh-Hans">${d.t.split(' ').map((t, i) => isPun(t) ? `<span class="pun kai">${t}</span>` : i === hole ? '<span class="tok"><span class="p">&nbsp;</span><span class="hole">?</span></span>' : `<span class="tok"><span class="p">${pyHTML(d.o?.[i] || W(t).p)}</span>${zh(t)}</span>`).join('')}</span>`;
+  const text = (d, hole = -1) => inLine(d, (t, i) => i === hole ? '<span class="tok"><span class="p">&nbsp;</span><span class="hole">?</span></span>' : `<span class="tok"><span class="p">${pyHTML(d.o?.[i] || W(t).p)}</span>${zh(t)}</span>`, 'flat');
   const word = (w, cls = 'mid') => `<span class="wq">${pyHTML(W(w).p)}${zh(w, cls)}</span>`;
   const kin = (k) => KIND.find(g => g.includes(k)) || [];
   const clash = (a, b) => a === b || TWIN.some(g => g.includes(a) && g.includes(b));
@@ -111,8 +114,10 @@ const Exam = (() => {
   const tally = (ls, four) => { const n = ls.length * times(ls.length), [s, k] = talk(ls); return { Nghe: n, Đọc: n, ...(four ? { Nói: s + k, Viết: n - s - k } : {}) }; };
   const build = (seed, ls, four) => seeded(seed, () => {
     const r = times(ls.length), used = new Set(), out = [], big = shuffle(ls.filter(n => n > 4)), turn = 1 + Math.floor(Math.random() * 3);
-    const slots = [];
+    /* a lesson without a word that can be drawn gets a question about meaning in place of the picture one */
+    const drawn = new Set(Object.keys(PW).map(w => W(w).b)), slots = [];
     for (const sec of ['n', 'd']) for (let j = 0; j < r; j++) { ls.filter(n => n < 5).forEach(n => slots.push([sec + 1, n])); big.forEach((n, i) => slots.push([sec + (2 + (Math.floor(i * 4 / big.length) * (big.length > 3) + (big.length > 3 ? 0 : i) + j + (sec === 'd' ? turn : 0)) % 4), n])); }
+    for (const s of slots) if (/^[nd]2$/.test(s[0]) && !drawn.has(s[1])) s[0] = s[0][0] + '5';
     const fill = (slots) => { for (const part of Object.keys(PART)) for (const [, n] of slots.filter(s => s[0] === part)) {
       let q = null; for (let g = 0; g < 60; g++) { const x = MAKE[part](n); if (x && (!q || !used.has(x.id))) { q = x; if (!used.has(x.id)) break; } }
       used.add(q.id); out.push({ ...q, part, b: n });
@@ -132,7 +137,9 @@ const Exam = (() => {
   const weekNow = () => Math.max(1, Math.floor((dayNo() - BASE) / (7 * DAY)) + 1);
   const dm = (ms) => { const d = new Date(ms); return d.getUTCDate() + '/' + (d.getUTCMonth() + 1); };
   const range = (w) => { const a = BASE + (w - 1) * 7 * DAY; return [dm(a), dm(a + 6 * DAY)]; };
-  const ALL = Array.from({ length: 20 }, (_, i) => i + 1), known = () => ALL.filter(isDone);
+  const FULL = 20, all = () => C.lessons.map(l => l.id), known = () => all().filter(isDone);
+  /* the lessons a paper is made from: every one asked for, or 20 of them */
+  const draw = (seed, ls) => ls.length <= FULL ? ls : seeded(seed ^ 0x5bd1, () => { const base = ls.filter(n => n < 5); return [...base, ...pick(ls.filter(n => n > 4), FULL - base.length)].sort((a, b) => a - b); });
   const best = (k) => S.ex?.[k], starsOf = (k) => { const x = best(k); return x ? Fx.stars(x.c, x.n) : 0; };
   /* the plain keys hold listening and reading papers, as before; n marks the ones with all four skills */
   const keyOf = (w, sc, four) => 'w' + w + (sc === 'hoc' ? 'h' : '') + (four ? 'n' : ''), starsIn = (w) => Math.max(...['all', 'hoc'].flatMap(s => [starsOf(keyOf(w, s)), starsOf(keyOf(w, s, true))])), isFour = () => UI.get('exk', '4') === '4';
@@ -150,23 +157,23 @@ const Exam = (() => {
   /* ---------- pages ---------- */
   const page = () => {
     load(); const now = weekNow(), pick = UI.get('exw'), w = pick?.[1] === now ? Math.min(pick[0], now) : now, // an older week stays chosen only until the next paper opens
-      ln = known(), sc = UI.get('exs', 'all') === 'hoc' && ln.length ? 'hoc' : 'all', four = isFour(), k = keyOf(w, sc, four), x = best(k), d = D?.k === k ? D : null, going = d && !d.done && d.a.some(v => v !== null), [a, b] = range(w), T = tally(sc === 'hoc' ? ln : ALL, four), IC = { Nghe: 'sound', Đọc: 'book', Nói: 'mic', Viết: 'pen' };
+      ln = known(), sc = UI.get('exs', 'all') === 'hoc' && ln.length ? 'hoc' : 'all', four = isFour(), k = keyOf(w, sc, four), x = best(k), d = D?.k === k ? D : null, going = d && !d.done && d.a.some(v => v !== null), [a, b] = range(w), ALL = all(), full = draw(1, ALL), hoc = draw(1, ln), T = tally(sc === 'hoc' ? hoc : full, four), IC = { Nghe: 'sound', Đọc: 'book', Nói: 'mic', Viết: 'pen' };
     const open1 = !d && D && !D.done && D.a.some(v => v !== null);
     const weeks = []; for (let i = Math.max(1, now - 11); i <= now + 3; i++) weeks.push(i);
     return hero('sky', 'penguin', 'Thi tuần', 'Đề mô phỏng để tự luyện, không phải đề HSK thật. Mỗi thứ Hai có một đề mới.') + `<div class="wrap">${open1 ? `<section class="half">${Art.face('penguin')}<div><b>Bạn còn bài làm dở</b><small>${D.title}${D.k.includes('h') ? ' (bài đã học)' : ''}, câu ${D.i + 1}/${D.a.length}. Vào đề khác thì bài này không giữ nữa.</small></div><button class="btn" data-act="exgo">Làm tiếp</button></section>` : ''}
-      <section class="ticket"><div class="tk1"><h2>${w === now ? 'Đề tuần này' : 'Đề tuần ' + w}</h2><p class="lead">Tuần ${w}, từ ${a} đến ${b}</p><p class="mock"><b>Đề mô phỏng.</b> Câu hỏi do trang tự soạn từ 20 bài học, không lấy từ đề HSK thật.</p>
-        <div class="seg" role="group" aria-label="Phạm vi đề"><button data-act="exscope" data-arg="all" aria-pressed="${sc === 'all'}"><b>Cả 20 bài</b><small>${count(ALL, four)} câu</small></button><button data-act="exscope" data-arg="hoc" aria-pressed="${sc === 'hoc'}" ${ln.length ? '' : 'disabled'}><b>Bài đã học</b><small>${ln.length ? `${count(ln, four)} câu từ ${ln.length} bài` : 'Học xong bài 1 là mở'}</small></button></div>
-        ${ln.length && ln.length < 20 && sc === 'all' ? '<p class="tk1n">Chưa học hết 20 bài? Chọn “Bài đã học” cho vừa sức nhé.</p>' : ''}<div class="seg" role="group" aria-label="Kĩ năng"><button data-act="exskill" data-arg="4" aria-pressed="${four}"><b>Đủ 4 kĩ năng</b><small>Nghe, nói, đọc, viết</small></button><button data-act="exskill" data-arg="2" aria-pressed="${!four}"><b>Chỉ nghe và đọc</b><small>Theo dạng HSK\u00a01</small></button></div>
+      <section class="ticket"><div class="tk1"><h2>${w === now ? 'Đề tuần này' : 'Đề tuần ' + w}</h2><p class="lead">Tuần ${w}, từ ${a} đến ${b}</p><p class="mock"><b>Đề mô phỏng.</b> Câu hỏi do trang tự soạn từ ${ALL.length} bài học, không lấy từ đề HSK thật.</p>
+        <div class="seg" role="group" aria-label="Phạm vi đề"><button data-act="exscope" data-arg="all" aria-pressed="${sc === 'all'}"><b>Cả ${ALL.length} bài</b><small>${count(full, four)} câu</small></button><button data-act="exscope" data-arg="hoc" aria-pressed="${sc === 'hoc'}" ${ln.length ? '' : 'disabled'}><b>Bài đã học</b><small>${ln.length ? `${count(hoc, four)} câu từ ${ln.length} bài` : 'Học xong bài 1 là mở'}</small></button></div>
+        ${ln.length && ln.length < ALL.length && sc === 'all' ? `<p class="tk1n">Chưa học hết ${ALL.length} bài? Chọn “Bài đã học” cho vừa sức nhé.</p>` : ''}<div class="seg" role="group" aria-label="Kĩ năng"><button data-act="exskill" data-arg="4" aria-pressed="${four}"><b>Đủ 4 kĩ năng</b><small>Nghe, nói, đọc, viết</small></button><button data-act="exskill" data-arg="2" aria-pressed="${!four}"><b>Chỉ nghe và đọc</b><small>Theo dạng HSK\u00a01</small></button></div>
         <ul class="facts">${Object.entries(T).filter(x => x[1]).map(([s, c]) => `<li>${Art.icon[IC[s]]} ${c} câu ${s.toLowerCase()}</li>`).join('')}<li>${Art.icon.clock} Không giới hạn giờ</li></ul>${four && !T.Viết ? '<p class="tk1n">Câu viết chữ có từ bài 5 trở đi.</p>' : ''}
         <div class="row">${going ? `<button class="btn big" data-act="exgo">Làm tiếp câu ${d.i + 1}/${d.a.length}</button><button class="btn soft" data-act="exnew" data-arg="${k}">Làm lại từ đầu</button>` : `<button class="btn big" data-act="exnew" data-arg="${k}">${x ? 'Thi lại' : 'Vào thi'}</button>${d?.done ? '<button class="btn soft" data-act="exsee">Xem lại bài làm</button>' : ''}`}</div></div>
         <div class="tk2">${Fx.star3(starsOf(k))}<div class="duo">${Art.buddy('penguin', '', 'joy')}</div><p>${x ? `<b>Cao nhất ${Fx.pct(x.c, x.n)}%</b>đúng ${x.c}/${x.n} câu` : 'Ba ngôi sao đang chờ bạn'}</p></div></section>
       <section class="goal card"><h2>Mốc sao</h2><div class="wtrack goalbar"><div class="wbar"><i style="width:${x ? Fx.pct(x.c, x.n) : 0}%"></i><u style="left:60%"></u><u style="left:80%"></u></div><div class="wmarks"><span style="left:0">Làm xong<small>1 sao</small></span><span style="left:60%">60%<small>2 sao</small></span><span style="left:80%">80%<small>3 sao</small></span></div></div></section>
       <h2>Các tuần</h2><div class="weeks">${weeks.map(i => { const an = Art.keys[(i * 7 + 8) % 40], ok = i <= now, s = starsIn(i); return ok ? `<button class="wk ${i === w ? 'cur' : ''}" data-act="exweek" data-arg="${i}" ${i === w ? 'aria-current="true"' : ''}>${Art.face(an)}<b>Tuần ${i}</b>${Quiz.starRow(s)}</button>` : `<div class="wk off">${Art.face(an)}<b>Tuần ${i}</b><small>Mở ngày ${range(i)[0]}</small></div>`; }).join('')}
-        <button class="wk more" data-act="exrand">${Art.face('fox')}<b>Đề luyện thêm</b><small>${count(ALL, four)} câu, mỗi lần một khác</small></button></div>
+        <button class="wk more" data-act="exrand">${Art.face('fox')}<b>Đề luyện thêm</b><small>${count(full, four)} câu, mỗi lần một khác</small></button></div>
       <p class="note">Câu nghe do máy đọc. HSK 1 thật chỉ có nghe và đọc. Phần nói làm theo kiểu HSKK (kỳ thi nói riêng), phần viết là trang thêm để bạn luyện đủ 4 kĩ năng.</p></div>`;
   };
 
-  const begin = (k, seed, ls, title, four) => { D = { ev: EV, k, seed, ls, four, title, a: Array(count(ls, four)).fill(null), i: 0, s: 0, done: false }; keep(); open(); };
+  const begin = (k, seed, from, title, four) => { const ls = draw(seed, from); D = { ev: EV, k, seed, ls, four, title, a: Array(count(ls, four)).fill(null), i: 0, s: 0, done: false }; keep(); open(); };
   function open() { Q = build(D.seed, D.ls, D.four); live = true; hidePeek(); UI.set('exlive', true); clearInterval(timer); timer = setInterval(() => { if (document.hidden || !live) return; D.s++; const c = $('.exclock b'); if (c) c.textContent = time(D.s); if (D.s % 10 === 0) keep(); }, 1000); const box = $('#noi-dung'); box.className = 'pg-exam calm'; box.innerHTML = '<section class="exam wrap" id="exam"></section>'; prev = 0; if (D.four) Speak.warm(); show(); }
   let prev = 0;
   const CLS = { Nghe: 'pn', Đọc: 'pd', Nói: 'pm', Viết: 'pv' };
@@ -239,11 +246,11 @@ const Exam = (() => {
       <div class="rvs">${(all ? cnt : bad).map(item).join('') || `<div class="emptybox">${Art.buddy('penguin')}<p>Không sai câu nào, quá đỉnh!</p></div>`}</div></div>`;
   }
 
-  const go = (k, w, hoc, four) => { begin(k, seedOf(w, hoc ? 'hoc' : 'all'), hoc ? known() : ALL, 'Đề tuần ' + w, four); scrollTo(0, 0); };
+  const go = (k, w, hoc, four) => { begin(k, seedOf(w, hoc ? 'hoc' : 'all'), hoc ? known() : all(), 'Đề tuần ' + w, four); scrollTo(0, 0); };
   const act = {
     exscope: (s) => { UI.set('exs', s); Main.draw(); }, exskill: (s) => { UI.set('exk', s); Main.draw(); }, exweek: (w) => { UI.set('exw', [+w, weekNow()]); Main.draw(); $('.ticket').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
     exnew: (k) => { Fx.close(); if (k === 'x') { act.exrand(); return; } go(k, parseInt(k.slice(1)), k.includes('h'), k.endsWith('n')); },
-    exrand: () => { begin('x', Math.floor(Math.random() * 2 ** 31), ALL, 'Đề luyện thêm', isFour()); scrollTo(0, 0); },
+    exrand: () => { begin('x', Math.floor(Math.random() * 2 ** 31), all(), 'Đề luyện thêm', isFour()); scrollTo(0, 0); },
     exgo: () => { load(); open(); scrollTo(0, 0); }, exsee: () => { load(); Q = build(D.seed, D.ls, D.four); result(); scrollTo(0, 0); },
     exquit: () => { Write.flush(); Sound.stop(); stop(); Main.draw(); scrollTo(0, 0); peek(`${Art.face('penguin')}<div><b>Đã giữ bài thi cho bạn</b><small>Bấm “Làm tiếp” khi nào sẵn sàng.</small></div>`); }, exback: () => { Main.draw(); scrollTo(0, 0); },
     explay: () => { const a = Q[D.i].audio; Sound.play(a, false, '', a[0] === 't' ? .92 : 1); },
@@ -261,5 +268,5 @@ const Exam = (() => {
     exall: (v) => { UI.set('exall', v === '1'); const y = scrollY; result(); scrollTo(0, y); }, exsay: (k) => Sound.play(k, false, '', k[0] === 't' ? .92 : 1),
   };
   const band = () => { const w = weekNow(), s = starsIn(w), d = load(), going = d && !d.done && d.a.some(v => v !== null); return `<section class="band">${Art.buddy('penguin')}<div><h2>Đề mô phỏng tuần ${w}</h2><p>${going ? `Bạn đang làm dở ${d.title[0].toLowerCase() + d.title.slice(1)}, câu ${d.i + 1}/${d.a.length}.` : s === 3 ? 'Đủ 3 sao rồi! Thứ Hai tới có đề mới.' : s ? 'Thi lại để lấy đủ 3 sao nào.' : '60 câu đủ nghe, nói, đọc, viết. Đúng từ 80% là được 3 sao.'}</p></div>${Fx.star3(s)}<a class="btn" href="#thi-tuan">${going ? 'Làm tiếp' : s ? 'Xem đề' : 'Xem đề thi'}</a></section>`; };
-  return { page, band, alike, act, stop, mount, active: () => live, build, count, tally, orders, ALL, weekNow, D: () => D, Q: () => Q };
+  return { page, band, alike, act, stop, mount, active: () => live, build, count, tally, orders, all, draw, weekNow, D: () => D, Q: () => Q };
 })();

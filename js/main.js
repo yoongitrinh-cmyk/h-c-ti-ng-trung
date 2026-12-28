@@ -49,7 +49,7 @@ const Main = (() => {
     f.innerHTML = (sec('Từ vựng', r.words.slice(0, 7).map(w => `<button data-act="detail" data-arg="${esc(w)}">${zh(w, 'mid')}<span>${pyHTML(W(w).p)}<small>${esc(W(w).v)}</small></span></button>`))
       + sec('Bài học', r.lessons.slice(0, 4).map(l => `<button data-act="go" data-arg="bai-${l.id}">${Art.face(l.a)}<span>Bài ${l.id}: ${l.t}</span></button>`))
       + sec('Ngữ pháp', r.gram.slice(0, 4).map(g => `<button data-act="go" data-arg="g${g.id}">${Art.face('owl')}<span>${esc(g.t)}<small>${esc(g.f)}</small></span></button>`))
-      + sec('Mục', r.pages.slice(0, 3).map(p => `<button data-act="go" data-arg="${p.id}">${Art.face(p.a)}<span>${p.t}</span></button>`))) || `<p>Chưa thấy “${esc($('#q').value)}” trong 20 bài. Thử gõ ngắn hơn hoặc gõ pinyin không dấu nhé.</p>`;
+      + sec('Mục', r.pages.slice(0, 3).map(p => `<button data-act="go" data-arg="${p.id}">${Art.face(p.a)}<span>${p.t}</span></button>`))) || `<p>Chưa thấy “${esc($('#q').value)}” trong ${C.lessons.length} bài. Thử gõ ngắn hơn hoặc gõ pinyin không dấu nhé.</p>`;
     f.hidden = false;
   }
   /* while the microphone listens, nothing on the page may make a sound */
