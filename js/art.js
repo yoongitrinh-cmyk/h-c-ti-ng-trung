@@ -87,8 +87,9 @@ const Art = (() => {
     lock: I('<rect x="5" y="11" width="14" height="9" rx="2.500" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     undo: I('<path d="M8 5L4 9l4 4M4.500 9H14a5.500 5.500 0 0 1 0 11H9"/>'), bin: I('<path d="M5 7h14M9.500 7V4.500h5V7M7 7l1 12.500h8L17 7M10.500 11v5M13.500 11v5"/>'), eye: I('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/>'),
     pen: I('<path d="M4 20l1-4L16 5l3 3L8 19z"/>'), more: I('<path d="M5 7h14M5 12h14M5 17h14"/>'),
-    note: I('<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.500" r="2.5" fill="currentColor"/>'),
-    mute: I('<path d="M9 18V9M9 6l10-2v11M3 3l18 18"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/>'),
+    bell: I('<path d="M5.500 16.500c1.500-1.500 1.700-3.300 1.700-6a4.800 4.800 0 0 1 9.600 0c0 2.700.2 4.500 1.700 6z"/><path d="M10 19.500a2.200 2.200 0 0 0 4 0M12 5.700V4"/>'),
+    belloff: I('<path d="M7.200 10.500c0 2.700-.2 4.500-1.700 6h11M9.500 6.400a4.800 4.800 0 0 1 7.300 4.100c0 1 0 1.900.2 2.700M10 19.500a2.200 2.200 0 0 0 4 0M12 5.700V4M4 4l16 16"/>'),
+    up: I('<path d="M12 19V6M6 11.500L12 5.500l6 6"/>'),
     clock: I('<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>'),
     star: '<svg viewBox="0 0 24 24" class="ico star" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.300l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg>',
   };

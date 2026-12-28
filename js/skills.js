@@ -128,7 +128,7 @@ const Skill = (() => {
   /* ---------- pages ---------- */
   const star = (r, k) => { const x = S[ROOM[r].f]?.[k]; return x ? `<span class="spbest">${Quiz.starRow(Fx.stars(x.m, 100))}<small>Cao nhất ${x.m}%</small></span>` : '<small>Chưa luyện</small>'; };
   const cards = (r, n) => `<div class="spsets">${sets(r, n).map((s, i) => `<button class="spset p${i}" data-act="skgo" data-arg="${r}:${s[0]}">${Art.icon[ROOM[r].icon]}<span><b>${s[1]}</b><small>${s[2]}</small></span>${star(r, s[0])}</button>`).join('')}</div>`;
-  const rule = (r, n) => `<p class="note sprule">${n < 5 ? `Bốn bài đầu chỉ tập âm. Đoạn văn để ${ROOM[r].name} hiểu có từ bài 5. ` : ''}${n < 5 ? ROOM[r].rule.replace(/^[^.]+\. /, '') : ROOM[r].rule}</p>`;
+  const rule = (r, n) => `<p class="note sprule">${n < 5 ? `Bốn bài đầu chỉ tập âm. Đoạn văn để ${ROOM[r].name} hiểu có từ bài 5. ` : ''}${n < 5 ? ROOM[r].rule.replace(/^[^.]+\. /, '') : ROOM[r].rule}</p>${n < 5 ? '' : mayNote(r === 'nghe' ? 'Đoạn nghe' : 'Đoạn đọc mẫu')}`;
   const page = (r) => { const o = ROOM[r], nx = nextLesson(), n = UI.get('sk' + r, nx ? Math.max(1, nx.id - 1) : 20); return hero(o.tint, o.a, o.t, o.sub) + `<div class="wrap">${lessonChips('sklesson', n, undefined, r + ':')}<div id="skbox"><h2>Bài ${n}: ${C.lessons[n - 1].t}</h2>${cards(r, n)}${rule(r, n)}</div></div>`; };
   const panel = (r) => (l) => `<div id="skbox"><p class="lead">${l.id < 5 ? (r === 'nghe' ? 'Nghe kĩ rồi chọn. Âm nào hay nhầm thì nghe chậm lại.' : 'Nhìn pinyin mà đọc được là bạn tự tra được mọi từ.') : ROOM[r].lead}</p>${cards(r, l.id)}${rule(r, l.id)}</div>`;
   /* lessons practised in a skill, for the page that shows all four */

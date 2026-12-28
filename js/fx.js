@@ -91,9 +91,11 @@ const Fx = (() => {
   }
   const close = () => { const d = $('#win'); if (d?.open) d.close(); };
 
-  const btn = () => `<button class="snd sndbtn" data-act="mute" aria-pressed="${on}" aria-label="Âm thanh hiệu ứng" title="Bật hoặc tắt âm thanh hiệu ứng">${on ? Art.icon.note : Art.icon.mute}</button>`;
+  /* switches the little bells and chimes only, never the voices; the site has no music */
+  const face = () => on ? Art.icon.bell : Art.icon.belloff;
+  const btn = (name = '') => `<button class="snd sndbtn ${name ? 'named' : ''}" data-act="mute" aria-pressed="${on}" aria-label="${name || 'Tiếng hiệu ứng'}" title="Bật hoặc tắt tiếng hiệu ứng (tiếng chuông khi bấm và trả lời). Giọng đọc không bị tắt.">${face()}${name ? `<span>${name}</span>` : ''}</button>`;
   const act = {
-    mute: () => { on = !on; try { localStorage.setItem(KEY + 'snd', on ? '1' : '0'); } catch { } $$('.sndbtn').forEach(b => { b.setAttribute('aria-pressed', on); b.innerHTML = on ? Art.icon.note : Art.icon.mute; }); snd.right(1); },
+    mute: () => { on = !on; try { localStorage.setItem(KEY + 'snd', on ? '1' : '0'); } catch { } $$('.sndbtn').forEach(b => { b.setAttribute('aria-pressed', on); $('svg', b).outerHTML = face(); }); snd.right(1); },
     winclose: close,
   };
   function start() {

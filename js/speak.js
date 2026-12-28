@@ -169,12 +169,12 @@ const Speak = (() => {
   /* ---------- pages ---------- */
   const stars = (k) => { const x = S.sp?.[k]; return x ? `<span class="spbest">${Quiz.starRow(Fx.stars(x.m, 100))}<small>Cao nhất ${x.m}%</small></span>` : '<small>Chưa luyện</small>'; };
   const cards = (n) => `<div class="spsets">${sets(n).map((s, i) => `<button class="spset p${i}" data-act="spgo" data-arg="${s[0]}">${Art.icon.mic}<span><b>${s[1]}</b><small>${esc(s[2])}</small></span>${stars(s[0])}</button>`).join('')}</div>`;
-  const RULE = `<p class="note sprule">Máy so từng âm đầu, vần và thanh với giọng chuẩn. Từ <b>${PASS}%</b> là đạt và được qua câu tiếp, từ <b>${GOOD}%</b> là tốt. Giọng của bạn được chấm ngay trên máy, không gửi đi đâu.</p>`;
+  const RULE = () => `<p class="note sprule">Máy so từng âm đầu, vần và thanh với giọng chuẩn. Từ <b>${PASS}%</b> là đạt và được qua câu tiếp, từ <b>${GOOD}%</b> là tốt. Giọng của bạn được chấm ngay trên máy, không gửi đi đâu.</p><p class="note sprule"><b>Điểm chỉ để tham khảo.</b> Máy chưa được thử kĩ với giọng người Việt nên có thể chấm lệch. Thấy lạ thì nghe lại giọng của bạn và giọng mẫu để so nhé.</p>${mayNote('Câu mẫu')}`;
   const page = () => {
     const nx = nextLesson(), n = UI.get('spn', nx ? Math.max(1, nx.id - 1) : 20), l = C.lessons[n - 1]; // the last lesson learned
-    return hero('butter', 'duck', 'Luyện nói', 'Nghe mẫu, đọc theo, xem mình đúng bao nhiêu phần trăm.') + `<div class="wrap">${lessonChips('splesson', n)}<div id="spbox" data-n="${n}"><h2>Bài ${n}: ${l.t}</h2>${cards(n)}${RULE}</div></div>`;
+    return hero('butter', 'duck', 'Luyện nói', 'Nghe mẫu, đọc theo, xem mình đúng bao nhiêu phần trăm.') + `<div class="wrap">${lessonChips('splesson', n)}<div id="spbox" data-n="${n}"><h2>Bài ${n}: ${l.t}</h2>${cards(n)}${RULE()}</div></div>`;
   };
-  const panel = (l) => `<div id="spbox" data-n="${l.id}"><p class="lead">Nghe mẫu rồi đọc to. Đạt ${PASS}% là qua câu tiếp.</p>${cards(l.id)}${RULE}</div>`;
+  const panel = (l) => `<div id="spbox" data-n="${l.id}"><p class="lead">Nghe mẫu rồi đọc to. Đạt ${PASS}% là qua câu tiếp.</p>${cards(l.id)}${RULE()}</div>`;
   /* after the page is redrawn or reloaded (allowing the microphone reloads it), go on with the round that was open */
   const mount = () => { const el = $('#spbox'); if (!el) { cut(); R = null; return; } const r = UI.get('sprun'); if (!r || parseInt(r.k) !== +el.dataset.n) return; try { R = { k: r.k, list: r.list.map(back), i: r.i, best: r.best }; r.moved?.forEach((m, i) => { if (m) R.list[i].moved = true; }); warm(); step(); } catch { R = null; } };
   const stop = () => { cut(); if (R) { R = null; UI.set('sprun', null); } };

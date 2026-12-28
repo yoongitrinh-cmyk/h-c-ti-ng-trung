@@ -211,7 +211,7 @@ const Write = (() => {
     wrquit: () => { stop(); Sound.stop(); Main.draw(); scrollTo(0, 0); }, wrback: () => { Main.draw(); scrollTo(0, 0); },
     wrlesson: (n) => { stop(); Sound.stop(); UI.set('wrn', +n); Main.draw(); },
     /* from anywhere on the site: practise this one character */
-    write: (c) => { stop(); if ($('#dlg').open) $('#dlg').close(); const n = facts(c)?.n >= 5 ? facts(c).n : 5; UI.set('wrn', n); want = { k: 'c' + c, n }; if (location.hash === '#luyen-viet') Main.draw(); else location.hash = 'luyen-viet'; },
+    write: (c) => { stop(); Dlg.close(); const n = facts(c)?.n >= 5 ? facts(c).n : 5; UI.set('wrn', n); want = { k: 'c' + c, n }; if (location.hash === '#luyen-viet') Main.draw(); else location.hash = 'luyen-viet'; },
   };
 
   /* ---------- pages ---------- */
@@ -224,10 +224,11 @@ const Write = (() => {
     return `<div class="spsets">${d.length ? card('on', 2, Art.icon.clock, `Ôn ${Math.min(8, d.length)} chữ đến hạn`, 'Viết lại từ trí nhớ để không quên', '') : ''}${card(n + 'L', 0, Art.icon.pen, `Học viết ${m.length} chữ`, `${m.join(' ')}: tô, nhìn mẫu, rồi tự nhớ`, know ? `<span class="spbest">${Quiz.starRow(lessonStars(n))}<small>Nhớ ${know}/${m.length} chữ</small></span>` : '<small>Chưa viết</small>')}${card(n + 'M', 1, Art.icon.eye, 'Viết từ trí nhớ', 'Nghe âm, xem nghĩa, tự viết ra chữ', '')}</div>
       <h3>Hoặc chọn một chữ</h3><div class="wrtiles">${m.map(c => tile(c)).join('')}</div>${rest.length ? `<h3>Chữ khác trong bài</h3><div class="wrtiles">${rest.map(c => tile(c)).join('')}</div>` : ''}<p class="wrkey"><span class="wr3"><i class="on"></i><i class="on"></i><i></i></span> Ba vạch là ba chặng đã đạt: tô, nhìn mẫu, tự nhớ.</p>`;
   };
-  const RULE = `<p class="note sprule">Máy so từng nét với mẫu: đúng nét chưa, đúng thứ tự chưa, có cân đối không. Từ <b>${PASS}%</b> là đạt và được 2 sao, từ <b>${GOOD}%</b> được 3 sao. Dùng iPad thì cứ viết bằng Apple Pencil và tựa tay lên màn hình thoải mái, trang chỉ nhận nét bút.</p>`;
+  const RULE = `<p class="note sprule">Máy so từng nét với mẫu: đúng nét chưa, đúng thứ tự chưa, có cân đối không. Từ <b>${PASS}%</b> là đạt và được 2 sao, từ <b>${GOOD}%</b> được 3 sao.</p>`;
+  const TIP = `<div class="wrtip">${Art.icon.pen}<div><p><b>Khuyên dùng iPad và Apple Pencil.</b> Bạn cứ tựa tay lên màn hình, trang chỉ nhận nét bút.</p><details><summary>Đang dùng ngón tay hoặc chuột?</summary><ul><li>Vẫn viết và chấm điểm được, nhưng khó chính xác nên điểm hay thấp hơn khả năng thật của bạn.</li><li><b>Ngón tay:</b> xoay ngang máy cho ô to ra, viết chậm và viết to gần kín ô. Bút cảm ứng đầu nhỏ sẽ dễ hơn ngón tay.</li><li><b>Chuột:</b> nhấn giữ rồi kéo chậm, thả ra sau mỗi nét.</li><li><b>Vẫn khó?</b> Xem thứ tự nét ở <a href="#chu-han">Phòng chữ Hán</a> rồi tập trên giấy ô vuông. Nhớ đúng nét và thứ tự quan trọng hơn điểm số.</li></ul></details></div></div>`;
   const here = () => { const nx = nextLesson(); return Math.max(5, UI.get('wrn', nx ? nx.id - 1 : 20)); };
-  const page = () => { const n = here(); return hero('mint', 'squirrel', 'Luyện viết', 'Viết bằng bút hoặc ngón tay, đạt là có sao.') + `<div class="wrap">${lessonChips('wrlesson', n, C.lessons.filter(l => l.chars?.length).map(l => l.id))}<div id="wrbox" data-n="${n}"><h2>Bài ${n}: ${C.lessons[n - 1].t}</h2>${body(n)}${RULE}</div></div>`; };
-  const panel = (l) => `<div id="wrbox" data-n="${l.id}"><p class="lead">Viết tay mỗi chữ vài lần thì nhớ lâu hơn chỉ nhìn. Đạt ${PASS}% là qua chữ tiếp.</p>${body(l.id)}${RULE}</div>`;
+  const page = () => { const n = here(); return hero('mint', 'squirrel', 'Luyện viết', 'Viết đẹp nhất bằng iPad và Apple Pencil. Đạt là có sao.') + `<div class="wrap">${lessonChips('wrlesson', n, C.lessons.filter(l => l.chars?.length).map(l => l.id))}<div id="wrbox" data-n="${n}"><h2>Bài ${n}: ${C.lessons[n - 1].t}</h2>${TIP}${body(n)}${RULE}</div></div>`; };
+  const panel = (l) => `<div id="wrbox" data-n="${l.id}"><p class="lead">Viết tay mỗi chữ vài lần thì nhớ lâu hơn chỉ nhìn. Đạt ${PASS}% là qua chữ tiếp.</p>${TIP}${body(l.id)}${RULE}</div>`;
   const mount = () => { P = null; const el = $('#wrbox'); if (!el) { R = null; busy(false); return; } need().catch(() => { }); if (want?.n === +el.dataset.n) { begin(want.k, want.n); want = null; open(); return; } const r = UI.get('wrrun'); if (!r || r.n !== +el.dataset.n) { busy(false); return; } R = { ...r, met: guests().length }; open(); };
   const stop = () => { if (P) clearTimeout(P.timer); P = null; busy(false); if (R) { R = null; UI.set('wrrun', null); } };
   /* leaving a test question right after the last stroke must not lose it */

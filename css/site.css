@@ -125,3 +125,13 @@ body{font-size:16px}.scenebox{height:510px}.hello{right:18px;max-width:none;top:
 .slips{background:#fffaf0}.slip+.slip{border-top:2px dashed var(--line);margin-top:12px;padding-top:12px}.slip>p,.slip>.yes{margin:0 0 6px}.slip .no,.slip .yes{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.slip .ico{width:22px;height:22px;flex:none}.slip .no{color:#98233f}.slip .no .kai{font-size:26px;text-decoration:line-through;text-decoration-thickness:2px}.slip .yes>b,.slip .yes>.ico{color:#1c5e39}
 #play .flash{margin-bottom:max(24px,calc(50vh - 230px))}
 .pairs+.note{margin-top:18px}
+
+/* which sounds come from a machine */
+.may{display:inline-block;font:700 13px/1.35 Nunito,sans-serif;color:#5b4a78;background:#ece4f8;border-radius:9px;padding:1px 8px;vertical-align:middle;white-space:nowrap}.maynote{font-size:15.5px;color:var(--soft);margin:0 0 14px;max-width:760px}.wc .may{margin-top:4px}.sprule+.sprule,.sprule+.maynote{margin-top:12px}
+/* pronunciation slips in lessons 1 to 4 */
+.said{margin-top:22px}.said h2{margin-top:0}.slips.said .slip>p:not(.no):not(.yes){margin:0 0 8px}.said .no,.said .yes{align-items:flex-start!important;flex-wrap:nowrap!important}.said .no span,.said .yes span{flex:1;color:var(--ink)}.said .no .ico,.said .yes .ico{margin-top:2px}.said .no b,.said .yes b{flex:none;min-width:46px}.said .row{gap:8px;margin:0 0 4px}.said .chip{display:inline-flex;align-items:center;gap:8px}.said .chip .ico{width:20px;height:20px}
+/* back to the top, and jumping about on the long path */
+#lenDau{position:fixed;right:18px;bottom:22px;z-index:14;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--berryd);display:grid;place-items:center;box-shadow:0 4px 18px #a82c5040}#lenDau[hidden]{display:none}#lenDau:hover{background:var(--butter)}#lenDau .ico{width:26px;height:26px}
+.jumps{display:none}.stagenote{margin:14px 4px 0;font-size:15.5px}.stagebox,.steps .now{scroll-margin-top:calc(var(--top) + 14px)}
+.wnote.keepsoon{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.keepsoon span{flex:1 1 220px}.stats .wnote{margin-top:0}
+@media(max-width:899px){#lenDau{bottom:92px;right:12px}}@media(max-width:699px){.jumps{display:flex;margin-top:16px}}

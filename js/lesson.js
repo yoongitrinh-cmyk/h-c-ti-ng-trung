@@ -2,20 +2,20 @@
 const Lesson = (() => {
   const SKILLS = [['Luyện nghe', Skill.panel('nghe')], ['Luyện nói', Speak.panel], ['Luyện đọc', Skill.panel('doc')]];
   const SOUND = {
-    1: [['Thanh điệu', () => Pin.tones()], ['Bốn câu đầu tiên', () => `<p class="lead">Chưa cần hiểu từng chữ. Nghe rồi nói theo, bạn đã chào được người Trung Quốc rồi đó!</p><div class="wgrid">${['你好', '谢谢', '再见', '加油'].map(wordCard).join('')}</div>`], ...SKILLS, ['Luyện tập', 'quiz', () => Pin.many(Pin.toneQ, 10)]],
-    2: [['21 thanh mẫu', () => Pin.initials()], ['Bật hơi', () => Pin.pairs()], ...SKILLS, ['Luyện tập', 'quiz', () => Pin.many(Pin.iniQ, 10)]],
-    3: [['36 vần', () => Pin.finals()], ...SKILLS, ['Luyện tập', 'quiz', () => Pin.many(Pin.finQ, 10)]],
-    4: [['Quy tắc', () => Pin.rules()], ...SKILLS, ['Luyện tập', 'quiz', () => [...Pin.many(Pin.toneQ, 3), ...Pin.many(Pin.iniQ, 3), ...Pin.many(Pin.finQ, 2), ...['你好', '谢谢', '老师', '再见'].map(w => Pin.wordPyQ([w]))]]],
+    1: [['Thanh điệu', (l) => Pin.tones() + Pages.sayslips(l)], ['Bốn câu đầu tiên', () => `<p class="lead">Chưa cần hiểu từng chữ. Nghe rồi nói theo, bạn đã chào được người Trung Quốc rồi đó!</p><div class="wgrid">${['你好', '谢谢', '再见', '加油'].map(wordCard).join('')}</div>`], ...SKILLS, ['Luyện tập', 'quiz', () => Pin.many(Pin.toneQ, 10)]],
+    2: [['21 thanh mẫu', () => Pin.initials()], ['Bật hơi', (l) => Pin.pairs() + Pages.sayslips(l)], ...SKILLS, ['Luyện tập', 'quiz', () => Pin.many(Pin.iniQ, 10)]],
+    3: [['36 vần', (l) => Pin.finals() + Pages.sayslips(l)], ...SKILLS, ['Luyện tập', 'quiz', () => Pin.many(Pin.finQ, 10)]],
+    4: [['Quy tắc', (l) => Pin.rules() + Pages.sayslips(l)], ...SKILLS, ['Luyện tập', 'quiz', () => [...Pin.many(Pin.toneQ, 3), ...Pin.many(Pin.iniQ, 3), ...Pin.many(Pin.finQ, 2), ...['你好', '谢谢', '老师', '再见'].map(w => Pin.wordPyQ([w]))]]],
   };
   const who = { '小兰': 'rabbit', '王明': 'panda', '安娜': 'cat', '弟弟': 'monkey', '妈妈': 'bear', 'Cô giáo': 'owl', 'Cả lớp': 'chick', 'Chủ nhà': 'pig', 'Khách': 'dog', 'Em bé': 'chick', 'Phục vụ': 'penguin', 'Người bán': 'fox' };
   const nameVi = (n) => ({ '小兰': 'Tiểu Lan', '王明': 'Vương Minh', '安娜': 'Anna', '弟弟': 'Em trai', '妈妈': 'Mẹ' }[n] || n);
   const words = (l) => `<p class="lead">Bấm vào thẻ để nghe rồi nói theo. Dòng Hán Việt giúp bạn đoán nghĩa nhanh hơn.</p><div class="row"><button class="btn soft" data-act="playwords" data-arg="${l.id}">${Art.icon.sound} Nghe lần lượt ${l.words.length} từ</button></div><div class="wgrid">${l.words.map(wordCard).join('')}</div>`;
   /* one line of a conversation, with the face of the person speaking */
   const bubble = (x, whos) => `<div class="say ${x.s}" data-line="${x.i}">${Art.face(who[whos[x.s]] || 'panda')}<div class="bub"><small>${nameVi(whos[x.s])}</small>${lineHTML(x)}<p class="vi">${esc(x.v)}</p></div><span class="saybtns">${btnSound('line', x.i, 'Nghe câu')}${btnSound('line', x.i, 'Nghe chậm', true)}</span></div>`;
-  const dialogs = (l) => `<div class="toggles"><button class="chip" data-act="hide" data-arg="nopy" aria-pressed="${!UI.get('nopy', false)}">Hiện pinyin</button><button class="chip" data-act="hide" data-arg="novi" aria-pressed="${!UI.get('novi', false)}">Hiện nghĩa</button><span>Bấm vào từng từ để xem nghĩa.</span></div>
+  const dialogs = (l) => `<div class="toggles"><button class="chip" data-act="hide" data-arg="nopy" aria-pressed="${!UI.get('nopy', false)}">Hiện pinyin</button><button class="chip" data-act="hide" data-arg="novi" aria-pressed="${!UI.get('novi', false)}">Hiện nghĩa</button><span>Bấm vào từng từ để xem nghĩa.</span></div>${mayNote('Hội thoại')}
     ${l.dia.map((d, i) => `<section class="dia card"><header><h2>${esc(d.title)}</h2><button class="btn soft" data-act="playdia" data-arg="${l.id}:${i}">${Art.icon.sound} Nghe cả đoạn</button></header>${d.lines.map(x => bubble(x, d.who)).join('')}</section>`).join('')}
     <aside class="tip card">${Art.face('sheep')}<p><b>Mẹo nhỏ:</b> ${esc(l.tip)}</p></aside>`;
-  const gram = (l) => `<div class="gramgrid">${l.gram.map(Pages.gramCard).join('')}${Pages.slips(l)}</div>`;
+  const gram = (l) => `${mayNote('Câu ví dụ')}<div class="gramgrid">${l.gram.map(Pages.gramCard).join('')}${Pages.slips(l)}</div>`;
   const quiz = (l) => { const p = C.lessons.filter(x => x.words && x.id <= l.id).flatMap(x => x.words); return [...Quiz.words(l.words, p.length >= 10 ? p : C.lessons.slice(4, 7).flatMap(x => x.words), 8), ...Quiz.lines([...l.dia.flatMap(d => d.lines), ...l.gram.flatMap(g => g.x)].filter(s => /[。？！]/.test(s.t)), 3)]; };
   const stepsOf = (l) => SOUND[l.id] || [['Từ mới', words], ['Hội thoại', dialogs], ['Ngữ pháp', gram], ...SKILLS, ['Luyện viết', Write.panel], ['Luyện tập', 'quiz', quiz]];
   const page = (n) => {

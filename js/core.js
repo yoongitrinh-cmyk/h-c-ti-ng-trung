@@ -152,8 +152,19 @@ const sayLine = (d, slow) => Sound.play('t' + d.i, slow, d.t.replace(/ /g, ''), 
 
 /* ---------- small shared pieces ---------- */
 let peekTimer = 0;
-function peek(html, ms = 5200) { const e = $('#peek'); e.innerHTML = html; e.hidden = false; clearTimeout(peekTimer); peekTimer = setTimeout(() => { e.hidden = true; }, ms); }
+const hidePeek = () => { clearTimeout(peekTimer); $('#peek').hidden = true; };
+/* while the window is open the note sits inside it, else it would hide behind and still be there after closing */
+function peek(html, ms = 5200) { const e = $('#peek'), d = $('#dlg'); if (d.open) d.append(e); e.innerHTML = html; e.hidden = false; clearTimeout(peekTimer); peekTimer = setTimeout(hidePeek, ms); }
+/* the one window of the site; closing it, in whatever way, leaves nothing behind */
+const Dlg = {
+  empty() { const d = $('#dlg'); hidePeek(); d.before($('#peek')); d.innerHTML = ''; },
+  open(html) { const d = $('#dlg'); this.empty(); d.innerHTML = html; if (!d.open) d.showModal(); d.scrollTop = 0; return d; },
+  close() { const d = $('#dlg'); if (d.open) d.close(); this.empty(); },
+};
 const btnSound = (act, arg, label, slow = false) => `<button class="snd" data-act="${act}" data-arg="${esc(arg)}" ${slow ? 'data-slow="1"' : ''} aria-label="${esc(label)}">${slow ? Art.icon.slow : Art.icon.sound}</button>`;
+/* which sounds are read by a machine: the words listed in C.may, and every sentence. The page says so wherever one is played */
+const isMay = (w) => C.may.includes(w), MAY = '<span class="may">Giọng máy</span>';
+const mayNote = (what = 'Các câu ở đây') => `<p class="maynote">${MAY} ${what} do máy đọc, chưa có người bản xứ duyệt. Muốn nghe người thật đọc từng âm, bạn mở <a href="#pinyin">Phòng pinyin</a>.</p>`;
 const favBtn = (w) => `<button class="fav" data-act="fav" data-arg="${esc(w)}" aria-pressed="${isFav(w)}" aria-label="Lưu từ ${esc(w)}">${Art.icon.heart}</button>`;
 /* one sentence: pinyin over each word, tap a word for its meaning */
 function lineHTML(d) {
@@ -169,19 +180,18 @@ const guests = () => C.friends.slice(0, Math.floor(allStars() / 3));
 const newcomers = (before) => guests().slice(before).map(f => `${Art.face(f.a)} Bạn mới: ${f.v}`);
 function wordCard(w) {
   const x = W(w);
-  return `<article class="wc"><button class="wmain" data-act="word" data-arg="${esc(w)}" aria-label="Nghe từ ${esc(w)}">${zh(w, 'big')}${pyHTML(x.p)}${heardWord(w) ? `<span class="heard">đọc là ${heardWord(w)}</span>` : ''}<span class="mean">${esc(x.v)}</span><span class="hv">${x.h ? 'Hán Việt: ' + esc(x.h) : ''}</span></button><div class="wtools">${favBtn(w)}<button class="mini" data-act="detail" data-arg="${esc(w)}">Chi tiết</button></div></article>`;
+  return `<article class="wc"><button class="wmain" data-act="word" data-arg="${esc(w)}" aria-label="Nghe từ ${esc(w)}">${zh(w, 'big')}${pyHTML(x.p)}${heardWord(w) ? `<span class="heard">đọc là ${heardWord(w)}</span>` : ''}<span class="mean">${esc(x.v)}</span><span class="hv">${x.h ? 'Hán Việt: ' + esc(x.h) : ''}</span>${isMay(w) ? MAY : ''}</button><div class="wtools">${favBtn(w)}<button class="mini" data-act="detail" data-arg="${esc(w)}">Chi tiết</button></div></article>`;
 }
 function detail(w) {
   const x = W(w), ex = C.sent.filter(s => s.t.split(' ').includes(w)).slice(0, 3), chars = [...new Set(w)].filter(c => C.strokes.has(c));
-  const d = $('#dlg');
-  d.innerHTML = `<button class="x" data-act="close" aria-label="Đóng">${Art.icon.close}</button>
+  Dlg.open(`<button class="x" data-act="close" aria-label="Đóng">${Art.icon.close}</button>
     <div class="dh">${zh(w, 'huge')}<div>${pyHTML(x.p)}${heardWord(w) ? `<p class="heard">Đọc là ${heardWord(w)}, vì hai thanh 3 đi liền</p>` : ''}<p class="mean">${esc(x.v)}</p>${x.h ? `<p class="hv">Hán Việt: ${esc(x.h)}</p>` : ''}</div></div>
-    <div class="row">${`<button class="btn soft" data-act="word" data-arg="${esc(w)}">${Art.icon.sound} Nghe</button><button class="btn soft" data-act="word" data-slow="1" data-arg="${esc(w)}">${Art.icon.slow} Nghe chậm</button>`}${favBtn(w)}</div>
+    <div class="row">${`<button class="btn soft" data-act="word" data-arg="${esc(w)}">${Art.icon.sound} Nghe</button><button class="btn soft" data-act="word" data-slow="1" data-arg="${esc(w)}">${Art.icon.slow} Nghe chậm</button>`}${favBtn(w)}</div>${isMay(w) ? `<p class="maynote">${MAY} Từ này do máy đọc, chưa có bản thu của người thật.</p>` : ''}
     ${x.n ? `<p class="wnote"><b>Lưu ý:</b> ${esc(x.n)}</p>` : ''}
-    ${ex.length ? `<h3>Trong câu</h3>${ex.map(s => `<div class="exl">${btnSound('line', s.i, 'Nghe câu')}<div>${lineHTML(s)}<p>${esc(s.v)}</p></div></div>`).join('')}` : ''}
+    ${ex.length ? `<h3>Trong câu ${MAY}</h3>${ex.map(s => `<div class="exl">${btnSound('line', s.i, 'Nghe câu')}<div>${lineHTML(s)}<p>${esc(s.v)}</p></div></div>`).join('')}` : ''}
     ${chars.length ? `<h3>Cách viết</h3><div class="dwrite"><div class="row chars">${chars.map((c, i) => `<button class="chip kai" data-act="dchar" data-arg="${c}" aria-pressed="${!i}">${c}</button>`).join('')}</div><div id="dpad"></div></div>` : ''}
-    ${x.b ? `<p class="from">Học ở <a href="#bai-${x.b}" data-act="close">Bài ${x.b}: ${esc(C.lessons[x.b - 1].t)}</a></p>` : ''}`;
-  if (!d.open) d.showModal(); d.scrollTop = 0; Sound.pack(C.packs[C.clips['w' + w]?.[0]]).catch(() => { });
+    ${x.b ? `<p class="from">Học ở <a href="#bai-${x.b}" data-act="close">Bài ${x.b}: ${esc(C.lessons[x.b - 1].t)}</a></p>` : ''}`);
+  Sound.pack(C.packs[C.clips['w' + w]?.[0]]).catch(() => { });
   if (chars.length) Hanzi.pad($('#dpad'), chars[0]);
 }
 

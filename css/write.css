@@ -49,3 +49,5 @@
 }
 @media(max-width:479px){.wrt .ico{display:none}.wrt{padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){.wrstars.go{animation:none}.wrpen i,.wrpen i::after{transition:none}}
+
+.wrtip{display:flex;gap:14px;align-items:flex-start;background:var(--mint);border-radius:18px;padding:14px 18px;margin:0 0 18px;max-width:760px}.wrtip>.ico{width:28px;height:28px;flex:none;color:var(--berryd)}.wrtip p{margin:0}.wrtip summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.wrtip summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 0 0 10px}.wrtip details[open] summary::after{transform:rotate(225deg);margin-top:4px}.wrtip ul{margin:0;padding-left:20px}.wrtip li+li{margin-top:6px}.writing .wrtip{display:none}
