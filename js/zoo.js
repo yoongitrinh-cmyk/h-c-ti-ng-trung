@@ -52,5 +52,8 @@
   BODY.butterfly = () => el(60, 116, 15, 27, '#ffe6ae') + line('M47 112q13 6 26 0M48 124q12 6 24 0', 4.500, '#f3c778') + put('butterfly', 0, 6, 1) + bow(60, 102, .8, '#ff9db6', '#e8638a');
   F.goldfish = ['#ffb07a', '#fff0dc', () => both(p('M30 62Q0 40 7 67Q-2 73 9 83Q6 102 36 88z', '#ffcf9e') + line('M22 69l-8-4M22 76l-8 1M25 83l-7 5', 2.400, '#f7a868')) + p('M42 40q2-26 14-30q3 5 6 1q4 5 7 3q9 8 9 26z', '#ff8f6b') + line('M52 32l2-12M61 31v-12M70 32l-2-9', 2.400, '#e8704f') + head('#ffb07a', 38, 37) + el(60, 88, 25, 15, '#fff0dc') + both(line('M37 48q5 5 10 0M49 42q5 5 10 0', 2.400, '#f38f56')) + eyes(20, 66, 6) + cheeks(32, 80) + el(60, 81, 4.600, 5, '#d9604e') + el(60, 80, 2.200, 2.400, '#ffb9ad')];
   BODY.goldfish = () => p('M60 112q-30 12-26 36q14-2 20-12q2 10 6 12q4-2 6-12q6 10 20 12q4-24-26-36z', '#ffcf9e') + line('M50 124l-6 14M60 124v16M70 124l6 14', 2.400, '#f7a868') + put('goldfish', 0, 14, 1) + [[104, 26, 5], [112, 12, 3.400], [14, 22, 4]].map(b => el(b[0], b[1], b[2], b[2], '#d5ecfb', 'stroke="#9fd0f2" stroke-width="1.600"')).join('');
-  Art.keys.push('butterfly', 'goldfish');
+  const vein = 'stroke="#a9d3ea" stroke-width="2.200" stroke-linejoin="round"';
+  F.dragonfly = ['#86cfd6', '#fff3e2', () => both(p('M50 60Q34 16 12 14Q-4 18 4 36Q16 58 50 68z', '#e2f3fc', vein) + p('M48 72Q18 62 4 76Q0 92 18 92Q38 90 54 80z', '#eef0fd', vein) + line('M42 54Q30 32 14 24M42 76Q28 74 14 82', 1.800, '#a9d3ea')) + head('#86cfd6', 33, 31, 68) + both(el(39, 50, 13.500, 14.500, '#5fb3c4') + el(35, 45, 4, 4.600, '#bfe9ee')) + el(60, 82, 21, 13, '#dff5f3') + eyes(12, 68, 4.600) + cheeks(20, 80) + mouth(79)];
+  BODY.dragonfly = () => p('M50 96h20q4 22-3 46q-7 12-14 0q-7-24-3-46z', '#86cfd6') + line('M50 112q10 5 20 0M50.500 124q9.500 5 19 0M52 135q8 4 16 0', 4, '#5fb3c4') + put('dragonfly', 0, 4, 1) + bow(60, 103, .8, '#ffd98a', '#f7b955');
+  Art.keys.push('butterfly', 'goldfish', 'dragonfly');
 })();

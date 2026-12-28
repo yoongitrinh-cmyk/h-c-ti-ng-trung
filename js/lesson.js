@@ -7,7 +7,7 @@ const Lesson = (() => {
     3: [['36 vần', (l) => Pin.finals() + Pages.sayslips(l)], ...SKILLS, ['Luyện tập', 'quiz', () => Pin.many(Pin.finQ, 10)]],
     4: [['Quy tắc', (l) => Pin.rules() + Pages.sayslips(l)], ...SKILLS, ['Luyện tập', 'quiz', () => [...Pin.many(Pin.toneQ, 3), ...Pin.many(Pin.iniQ, 3), ...Pin.many(Pin.finQ, 2), ...['你好', '谢谢', '老师', '再见'].map(w => Pin.wordPyQ([w]))]]],
   };
-  const who = { '小兰': 'rabbit', '王明': 'panda', '安娜': 'cat', '弟弟': 'monkey', '妈妈': 'bear', 'Cô giáo': 'owl', 'Cả lớp': 'chick', 'Chủ nhà': 'pig', 'Khách': 'dog', 'Em bé': 'chick', 'Phục vụ': 'penguin', 'Người bán': 'fox' };
+  const who = { '小兰': 'rabbit', '王明': 'panda', '安娜': 'cat', '弟弟': 'monkey', '妈妈': 'bear', 'Cô giáo': 'owl', 'Bác sĩ': 'sheep', 'Cả lớp': 'chick', 'Chủ nhà': 'pig', 'Khách': 'dog', 'Em bé': 'chick', 'Phục vụ': 'penguin', 'Người bán': 'fox' };
   const nameVi = (n) => ({ '小兰': 'Tiểu Lan', '王明': 'Vương Minh', '安娜': 'Anna', '弟弟': 'Em trai', '妈妈': 'Mẹ' }[n] || n);
   const words = (l) => `<p class="lead">Bấm vào thẻ để nghe rồi nói theo. Dòng Hán Việt giúp bạn đoán nghĩa nhanh hơn.</p><div class="row"><button class="btn soft" data-act="playwords" data-arg="${l.id}">${Art.icon.sound} Nghe lần lượt ${l.words.length} từ</button></div><div class="wgrid">${l.words.map(wordCard).join('')}</div>`;
   /* one line of a conversation, with the face of the person speaking */

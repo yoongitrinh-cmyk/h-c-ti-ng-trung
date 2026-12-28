@@ -2,7 +2,10 @@
 const Quiz = (() => {
   let cur = null;
   const opt = (w, ok, mode) => { const x = W(w); return { ok, say: 'w' + w, html: mode === 'mean' ? `<span>${esc(x.v)}</span>` : mode === 'zh' ? `${zh(w, 'mid')}` : `${zh(w, 'mid')}<small>${esc(x.v)}</small>` }; };
-  const others = (w, pool, n) => { const bad = new Set([W(w).v, W(w).p]); const o = []; for (const y of shuffle(pool)) { if (y === w || bad.has(W(y).v) || bad.has(W(y).p)) continue; bad.add(W(y).v); bad.add(W(y).p); o.push(y); if (o.length === n) break; } return o; };
+  /* words too close in meaning to be wrong answers for each other: listed here, or one inside the other (雨, 下雨) */
+  const NEAR = [['没事', '没关系'], ['能', '可以'], ['很', '非常', '真', '太'], ['有点儿', '一点儿', '一些'], ['休息', '睡', '睡觉']];
+  const close = (a, b) => a.includes(b) || b.includes(a) || NEAR.some(g => g.includes(a) && g.includes(b));
+  const others = (w, pool, n) => { const bad = new Set([W(w).v, W(w).p]); const o = []; for (const y of shuffle(pool)) { if (close(y, w) || bad.has(W(y).v) || bad.has(W(y).p)) continue; bad.add(W(y).v); bad.add(W(y).p); o.push(y); if (o.length === n) break; } return o; };
   const exp = (w) => `${zh(w)} ${pyHTML(W(w).p)}: ${esc(W(w).v)}`;
   const listen = (w, pool) => ({ ask: 'Nghe và chọn từ đúng', audio: 'w' + w, options: shuffle([w, ...others(w, pool, 3)]).map(y => opt(y, y === w, 'both')), explain: exp(w), w });
   const toVi = (w, pool) => ({ ask: `${zh(w, 'huge')}${pyHTML(W(w).p)}<span class="q">nghĩa là gì?</span>`, options: shuffle([w, ...others(w, pool, 3)]).map(y => ({ ...opt(y, y === w, 'mean'), say: '' })), after: 'w' + w, explain: exp(w), w });
@@ -58,14 +61,14 @@ const Quiz = (() => {
     },
     qcheck: (_, b) => { if (!cur || cur.lock) return; const q = cur.qs[cur.i]; b.hidden = true;
       if (q.kind === 'ear') { const k = cur.built[0]; $$('.opt', cur.el).forEach((x, j) => { x.classList.remove('sel'); if (q.options[j].ok) x.classList.add('right'); else if (j === k) x.classList.add('wrong'); }); hear(() => Sound.play(q.options.find(o => o.ok).say)); verdict(q.options[k].ok); return; }
-      hear(() => sayLine(q.d)); verdict(cur.built.map(k => q.toks[k]).join(' ') === q.toks.join(' ')); },
+      hear(() => sayLine(q.d)); const said = cur.built.map(k => q.toks[k]).join(''); /* 我明天去 is as good as 明天我去, unless the sentence was heard */ verdict(q.audio ? said === q.toks.join('') : Exam.orders(q.d).includes(said)); },
     qnext: () => { if (!cur) return; cur.i++; if (cur.i < cur.qs.length) { show(); return; } Sound.stop(); const c = cur; cur = null; c.done(c.ok, c.total, c.el); },
   };
   const starRow = (n) => `<span class="stars" role="img" aria-label="${n} trên 3 sao">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">${Art.icon.star}</i>`).join('')}</span>`;
   /* matching pairs */
   let M = null;
   function match(el, ws) {
-    const six = []; for (const w of shuffle(ws)) { if (six.length < 6 && six.every(x => W(x).v !== W(w).v)) six.push(w); } /* 这儿 and 这里 mean the same, so only one of them plays */
+    const six = []; for (const w of shuffle(ws)) { if (six.length < 6 && six.every(x => W(x).v !== W(w).v && !close(x, w))) six.push(w); } /* 这儿 and 这里 mean the same, so only one of them plays */
     const a = shuffle(six), b = shuffle(six); M = { el, left: six.length, sel: null, miss: 0, t: Date.now() };
     el.innerHTML = `<section class="quiz card"><div class="qtop"><span>Ghép chữ với nghĩa</span></div><div class="match">${a.map((w, i) => `<button class="opt" data-act="mt" data-arg="z:${esc(w)}">${zh(w, 'mid')}</button><button class="opt" data-act="mt" data-arg="v:${esc(b[i])}"><span>${esc(W(b[i]).v)}</span></button>`).join('')}</div><div class="fb" role="status" hidden></div></section>`;
     el.scrollIntoView({ block: 'start' });
