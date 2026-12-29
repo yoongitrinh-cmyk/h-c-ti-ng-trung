@@ -147,7 +147,8 @@ const Pages = (() => {
       <li>Bộ nghe để chấm phát âm: mô hình Zipformer học từ WenetSpeech của <a href="https://github.com/k2-fsa/sherpa-onnx">k2-fsa</a> (Apache 2.0), chạy bằng ONNX Runtime Web (MIT).</li>
       <li>Nét chữ: <a href="https://hanziwriter.org">Hanzi Writer</a> (MIT) với dữ liệu Make Me a Hanzi (Arphic Public License).</li>
       <li>Phông chữ Khải: <a href="https://github.com/lxgw/LxgwWenKai">LXGW WenKai</a> (OFL). Phông Baloo 2, Nunito và Playpen Sans (OFL).</li>
-      <li>Danh sách từ HSK 1 đối chiếu theo bản 2012.</li></ul></div>`;
+      <li>Từ vựng đối chiếu theo danh sách HSK 1 bản 2012 và đề cương HSK áp dụng từ tháng 7 năm 2026.</li>
+      <li>Ngữ pháp và thứ tự bài đã so với phần cấp 1 của đề cương đó, cùng mục lục của Giáo trình chuẩn HSK 1, Giáo trình Hán ngữ 1 (NXB Đại học Ngôn ngữ Bắc Kinh) và Hán ngữ Boya sơ cấp 1 (NXB Đại học Bắc Kinh), tháng 12 năm 2026. Chưa có giáo viên nào duyệt trang này.</li></ul></div>`;
 
   const act = {
     jump: (q) => $(q)?.scrollIntoView({ block: 'start', behavior: Fx.calm() ? 'auto' : 'smooth' }), luat: () => UI.set('tPin', 'luat'), top: () => { scrollTo({ top: 0, behavior: Fx.calm() ? 'auto' : 'smooth' }); $('#noi-dung').focus({ preventScroll: true }); },

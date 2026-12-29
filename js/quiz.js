@@ -3,7 +3,7 @@ const Quiz = (() => {
   let cur = null;
   const opt = (w, ok, mode) => { const x = W(w); return { ok, say: 'w' + w, html: mode === 'mean' ? `<span>${esc(x.v)}</span>` : mode === 'zh' ? `${zh(w, 'mid')}` : `${zh(w, 'mid')}<small>${esc(x.v)}</small>` }; };
   /* words too close in meaning to be wrong answers for each other: listed here, or one inside the other (雨, 下雨) */
-  const NEAR = [['没事', '没关系'], ['能', '可以'], ['很', '非常', '真', '太'], ['有点儿', '一点儿', '一些'], ['休息', '睡', '睡觉']];
+  const NEAR = [['没事', '没关系'], ['能', '可以'], ['很', '非常', '真', '太'], ['有点儿', '一点儿', '一些'], ['休息', '睡', '睡觉'], ['中文', '汉语'], ['上学', '上课', '读书', '学', '学习'], ['小学', '学校'], ['中学', '学校'], ['大学', '学校']];
   const close = (a, b) => a.includes(b) || b.includes(a) || NEAR.some(g => g.includes(a) && g.includes(b));
   const others = (w, pool, n) => { const bad = new Set([W(w).v, W(w).p]); const o = []; for (const y of shuffle(pool)) { if (close(y, w) || bad.has(W(y).v) || bad.has(W(y).p)) continue; bad.add(W(y).v); bad.add(W(y).p); o.push(y); if (o.length === n) break; } return o; };
   const exp = (w) => `${zh(w)} ${pyHTML(W(w).p)}: ${esc(W(w).v)}`;

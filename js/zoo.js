@@ -55,5 +55,8 @@
   const vein = 'stroke="#a9d3ea" stroke-width="2.200" stroke-linejoin="round"';
   F.dragonfly = ['#86cfd6', '#fff3e2', () => both(p('M50 60Q34 16 12 14Q-4 18 4 36Q16 58 50 68z', '#e2f3fc', vein) + p('M48 72Q18 62 4 76Q0 92 18 92Q38 90 54 80z', '#eef0fd', vein) + line('M42 54Q30 32 14 24M42 76Q28 74 14 82', 1.800, '#a9d3ea')) + head('#86cfd6', 33, 31, 68) + both(el(39, 50, 13.500, 14.500, '#5fb3c4') + el(35, 45, 4, 4.600, '#bfe9ee')) + el(60, 82, 21, 13, '#dff5f3') + eyes(12, 68, 4.600) + cheeks(20, 80) + mouth(79)];
   BODY.dragonfly = () => p('M50 96h20q4 22-3 46q-7 12-14 0q-7-24-3-46z', '#86cfd6') + line('M50 112q10 5 20 0M50.500 124q9.500 5 19 0M52 135q8 4 16 0', 4, '#5fb3c4') + put('dragonfly', 0, 4, 1) + bow(60, 103, .8, '#ffd98a', '#f7b955');
-  Art.keys.push('butterfly', 'goldfish', 'dragonfly');
+  const fan = [-62, -37, -12.500, 12.500, 37, 62], plume = (a, big) => `<g transform="rotate(${a} 60 74) translate(60 74) scale(.88) translate(-60 -74)">` + el(60, big ? 20 : 24, 12, 25, '#7fcfae') + el(60, big ? 11 : 15, 7.500, 8.500, '#ffe08a') + el(60, big ? 12 : 16, 4.600, 5.200, '#5b8fdc') + '</g>';
+  F.peacock = ['#7db8ee', '#fff3e2', () => fan.map(a => plume(a, Math.abs(a) < 30)).join('') + [[-9, 24], [0, 20], [9, 24]].map(a => line(`M60 44L${60 + a[0]} ${a[1] + 6}`, 2.200, '#4a7fc4') + el(60 + a[0], a[1] + 4, 3.800, 3.800, '#ffb3c6')).join('') + head('#7db8ee', 35, 33, 72) + both(el(43, 67, 12.500, 12, '#eef7ff')) + eyes(17, 68, 5) + cheeks(26, 82) + p('M53 77q7-5 14 0q-2 9-7 11q-5-2-7-11z', '#ffb44d')];
+  BODY.peacock = () => p('M41 94q-5 50 19 50t19-50z', '#7db8ee') + el(60, 125, 12, 14, '#eef7ff') + both(p('M41 110q-12 10-6 24q10-4 11-18z', '#5f9fdf')) + put('peacock', 0, 4, 1) + bow(60, 107, .8, '#ff9db6', '#e8638a');
+  Art.keys.push('butterfly', 'goldfish', 'dragonfly', 'peacock');
 })();
